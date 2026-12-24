@@ -65,7 +65,7 @@ export const integrations: { icon: string; label: string | Localized }[] = [
 ];
 
 export const capabilities: { icon: string; label: string | Localized }[] = [
-  { icon: "shield", label: "Security (RBAC)" },
+  { icon: "shield", label: "Auth (SSO, RBAC)" },
   { icon: "activity", label: "Monitoring" },
   { icon: "infinity", label: "CI/CD" },
   { icon: "map", label: { id: "Geospasial (GIS)", en: "Geospatial (GIS)" } },
