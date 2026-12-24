@@ -32,11 +32,6 @@ export function ContactSection() {
   const { t } = useLocale();
   return (
     <section id="kontak" className="relative overflow-hidden pt-14 lg:pt-20">
-      {/* Lengkung biru lembut di kanan atas */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 -top-10 h-[360px] w-[760px] rounded-[50%] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent blur-2xl"
-      />
       <div aria-hidden className="bg-waves pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 
       <div className="container-shell relative">
