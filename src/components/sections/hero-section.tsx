@@ -105,14 +105,14 @@ export function HeroSection() {
           >
             <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-b from-[#6b75ff] via-[#3f4bf6] to-[#2f3cf2]/70 shadow-2xl shadow-primary/30" />
           </motion.div>
-          {/* Foto hitam-putih; latar terang foto "hilang" lewat mix-blend-multiply */}
+          {/* Foto cutout (PNG transparan) hitam-putih, memudar di bagian bawah */}
           <Image
             src={profile.images.hero}
             alt={profile.name}
             fill
             preload
             sizes="(min-width: 1024px) 440px, 90vw"
-            className="object-cover object-[50%_20%] grayscale brightness-[1.22] contrast-[1.3] mix-blend-multiply [mask-composite:intersect] [mask-image:radial-gradient(ellipse_75%_85%_at_55%_40%,black_55%,transparent_100%),linear-gradient(to_bottom,black_72%,transparent_100%)]"
+            className="object-cover object-[50%_20%] grayscale contrast-[1.1] drop-shadow-[0_8px_24px_rgb(13_19_51/0.14)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
           />
         </motion.div>
       </div>

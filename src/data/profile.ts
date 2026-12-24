@@ -1,4 +1,7 @@
 import type { Localized } from "@/i18n/types";
+// Static import: Next.js memberi hash dari isi file, jadi foto yang ditimpa dengan
+// nama sama langsung ter-update (tidak tertahan cache).
+import heroPhoto from "../../public/photo/adityapratamaf.png";
 
 export const profile = {
   name: "Aditya Febriono",
@@ -26,9 +29,8 @@ export const profile = {
     youtube: { label: "YouTube", url: "https://youtube.com" },
   },
   images: {
-    // TODO: ganti dengan foto asli, mis. "/images/hero.png" di folder public/
-    // Foto berlatar polos terang paling bagus: latarnya "hilang" menyatu dengan bentuk biru.
-    hero: "https://images.unsplash.com/photo-1633332755192-727a05c4013d",
+    // PNG berlatar transparan (cutout) agar tampil di depan bentuk biru.
+    hero: heroPhoto,
     career: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7",
   },
   year: 2026,
