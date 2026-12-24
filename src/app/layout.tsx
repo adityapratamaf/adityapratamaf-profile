@@ -24,8 +24,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    // suppressHydrationWarning: ekstensi browser (mis. Bitdefender `bis_register`, Grammarly)
+    // menyisipkan atribut ke <html>/<body> sebelum React hydrate. Ini hanya berlaku untuk
+    // atribut elemen ini sendiri, bukan komponen di dalamnya.
+    <html lang="id" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>
