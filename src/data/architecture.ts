@@ -57,11 +57,12 @@ export const layers: Layer[] = [
   },
 ];
 
-export const integrations = [
+export const integrations: { icon: string; label: string | Localized }[] = [
   { icon: "box", label: "ERP" },
   { icon: "database", label: "DWH" },
   { icon: "link", label: "API" },
-] as const;
+  { icon: "radio", label: { id: "Sensor IoT", en: "IoT Sensor" } },
+];
 
 export const capabilities: { icon: string; label: string | Localized }[] = [
   { icon: "shield", label: "Security (RBAC)" },

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { motion } from "motion/react";
-import { Cloud, Ellipsis, Plug, Settings, Users } from "lucide-react";
+import { Cloud, Plug, Settings, Users } from "lucide-react";
 import {
   capabilities,
   channels,
@@ -35,12 +35,10 @@ function SideCard({
   title,
   icon,
   items,
-  extra,
 }: {
   title: string;
   icon: React.ReactNode;
   items: readonly { icon: string; label: string | Localized }[];
-  extra?: React.ReactNode;
 }) {
   const { t } = useLocale();
   return (
@@ -60,7 +58,6 @@ function SideCard({
             </li>
           );
         })}
-        {extra}
       </ul>
     </div>
   );
@@ -162,11 +159,6 @@ export function ArchitectureDiagram({ activeLayer }: { activeLayer: LayerId }) {
             title={t(ui.architecture.integrations)}
             icon={<Plug className="size-5" strokeWidth={1.8} />}
             items={integrations}
-            extra={
-              <li className="flex justify-center rounded-md border border-line bg-white py-1 text-primary">
-                <Ellipsis className="size-3.5" />
-              </li>
-            }
           />
         </div>
         <FlowArrowBoth className="mx-auto hidden md:block" />
