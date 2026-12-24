@@ -32,7 +32,7 @@ export function ArchitectureSection() {
   }, [paused]);
 
   return (
-    <section id="profil" className="container-shell py-12 lg:py-16">
+    <section id="profil" className="container-shell section-y">
       <div className="grid gap-10 xl:grid-cols-[200px_1fr_250px] xl:items-start xl:gap-8">
         <Reveal className="xl:pt-4">
           <Eyebrow>{t(ui.architecture.eyebrow)}</Eyebrow>

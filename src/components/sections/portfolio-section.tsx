@@ -9,7 +9,7 @@ import { useLocale } from "@/i18n/locale-provider";
 export function PortfolioSection() {
   const { t } = useLocale();
   return (
-    <section id="portofolio" className="container-shell py-10 lg:py-12">
+    <section id="portofolio" className="container-shell section-y">
       <SectionHeader
         eyebrow={ui.portfolio.eyebrow}
         title={ui.portfolio.title}
@@ -22,7 +22,7 @@ export function PortfolioSection() {
         }
       />
 
-      <ol className="mt-6 divide-y divide-line border-b border-line">
+      <ol className="mt-8 divide-y divide-line border-b border-line">
         {projects.map((project, i) => (
           <RevealItem
             key={project.title}

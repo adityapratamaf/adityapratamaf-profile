@@ -20,14 +20,14 @@ const icons: Record<CompetencyIcon, LucideIcon> = {
 export function CompetenciesSection() {
   const { t } = useLocale();
   return (
-    <section id="karya" className="container-shell py-10 lg:py-12">
+    <section id="karya" className="container-shell section-y">
       <SectionHeader
         eyebrow={ui.competencies.eyebrow}
         title={ui.competencies.title}
         highlight={ui.competencies.highlight}
         description={ui.competencies.description}
       />
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         {competencies.map((item, i) => {
           const Icon = icons[item.icon];
           return (

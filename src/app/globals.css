@@ -83,6 +83,15 @@ body {
   }
 }
 
+/* Jarak atas-bawah standar setiap section (antar section = 2x nilai ini) */
+@utility section-y {
+  padding-block: 40px;
+
+  @media (width >= 1024px) {
+    padding-block: 48px;
+  }
+}
+
 @utility card {
   background: var(--surface);
   border: 1px solid var(--line);

@@ -44,7 +44,7 @@ export function HeroSection() {
   ];
 
   return (
-    <section id="beranda" className="relative -mt-16 overflow-hidden pt-16">
+    <section id="beranda" className="relative -mt-16 overflow-hidden pb-10 pt-16 lg:pb-12">
       <div aria-hidden className="bg-waves pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
       <div className="container-shell relative grid items-center gap-10 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-4 lg:pt-4">
@@ -119,7 +119,7 @@ export function HeroSection() {
 
       <motion.ul
         {...fadeUp(0.35)}
-        className="container-shell relative mt-8 grid gap-5 pb-4 sm:grid-cols-3 lg:mt-2"
+        className="container-shell relative mt-8 grid gap-5 sm:grid-cols-3 lg:mt-2"
       >
         {info.map((item) => (
           <li key={item.label} className="flex items-start gap-3">

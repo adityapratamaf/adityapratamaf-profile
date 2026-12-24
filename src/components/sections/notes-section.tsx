@@ -11,7 +11,7 @@ import { useLocale } from "@/i18n/locale-provider";
 export function NotesSection() {
   const { t } = useLocale();
   return (
-    <section id="catatan" className="container-shell py-10 lg:py-12">
+    <section id="catatan" className="container-shell section-y">
       <SectionHeader
         eyebrow={ui.notes.eyebrow}
         title={ui.notes.title}
@@ -29,7 +29,7 @@ export function NotesSection() {
         }
       />
 
-      <ul className="mt-6 space-y-4">
+      <ul className="mt-8 space-y-4">
         {notes.map((note, i) => (
           <RevealItem
             key={note.title.id}

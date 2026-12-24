@@ -27,7 +27,7 @@ const snapshotIcons: Record<SnapshotIcon, LucideIcon> = {
 export function CareerSection() {
   const { t } = useLocale();
   return (
-    <section className="container-shell py-10 lg:py-12">
+    <section className="container-shell section-y">
       <SectionHeader
         eyebrow={ui.career.eyebrow}
         title={ui.career.title}

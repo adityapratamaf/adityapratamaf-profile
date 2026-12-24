@@ -229,7 +229,7 @@ function WorkflowRoad() {
   const lastIndex = workflowSteps.length - 1;
 
   return (
-    <div className="relative mx-auto mt-4 hidden xl:block" style={{ width: STAGE_W, height: STAGE_H }}>
+    <div className="relative mx-auto mt-2.5 hidden xl:block" style={{ width: STAGE_W, height: STAGE_H }}>
       <svg
         aria-hidden
         className="absolute inset-0 overflow-visible"
@@ -443,7 +443,7 @@ export function PrinciplesSection() {
   const { t } = useLocale();
 
   return (
-    <section className="container-shell py-10 lg:py-12">
+    <section className="container-shell section-y">
       <SectionHeader
         eyebrow={ui.principles.eyebrow}
         title={ui.principles.title}
@@ -455,7 +455,7 @@ export function PrinciplesSection() {
       <WorkflowTimeline />
 
       {/* Nilai kerja */}
-      <Reveal delay={0.1} className="card mt-8 grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+      <Reveal delay={0.1} className="card mt-8 grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 xl:mt-3">
         {workValues.map((value, i) => {
           const Icon = icons[value.icon];
           return (

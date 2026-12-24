@@ -31,7 +31,7 @@ const channels = [
 export function ContactSection() {
   const { t } = useLocale();
   return (
-    <section id="kontak" className="relative overflow-hidden pt-14 lg:pt-20">
+    <section id="kontak" className="relative overflow-hidden pt-10 lg:pt-12">
       <div aria-hidden className="bg-waves pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 
       <div className="container-shell relative">
