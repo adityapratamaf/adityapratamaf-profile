@@ -9,6 +9,19 @@ import { useLocale } from "@/i18n/locale-provider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Foto memudar di bawah (70%) dan di sisi kiri-kanan, supaya tepi bahu yang
+ * terpotong batas gambar tidak terlihat sebagai garis vertikal.
+ */
+const photoMaskImage =
+  "linear-gradient(to bottom, black 70%, transparent 100%), linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)";
+const photoMask = {
+  maskImage: photoMaskImage,
+  WebkitMaskImage: photoMaskImage,
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+} as const;
+
 function fadeUp(delay: number) {
   return {
     initial: { opacity: 0, y: 20 },
@@ -106,14 +119,15 @@ export function HeroSection() {
             {/* Berhenti sebelum area foto yang memudar (70%) agar seluruh kotak tertutup foto */}
             <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-br from-[#3b82f6] via-primary to-primary-strong shadow-[0_24px_48px_-20px_rgb(37_99_235/0.55)]" />
           </motion.div>
-          {/* Foto cutout (PNG transparan) hitam-putih, memudar di bagian bawah */}
+          {/* Foto cutout (PNG transparan) berwarna asli, memudar di bawah dan di kedua sisi */}
           <Image
             src={profile.images.hero}
             alt={profile.name}
             fill
             preload
             sizes="(min-width: 1024px) 440px, 90vw"
-            className="object-cover object-[50%_20%] grayscale contrast-[1.1] drop-shadow-[0_8px_24px_rgb(13_19_51/0.14)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
+            className="object-cover object-[50%_20%] drop-shadow-[0_8px_24px_rgb(13_19_51/0.14)]"
+            style={photoMask}
           />
         </motion.div>
       </div>
