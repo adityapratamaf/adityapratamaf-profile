@@ -14,6 +14,7 @@ import {
 } from "@/data/architecture";
 import { ui } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/locale-provider";
+import type { Localized } from "@/i18n/types";
 import { cn } from "@/lib/cn";
 import { FlowArrowBoth, FlowArrowDown } from "./flow-arrows";
 import { dataTileIcons, diagramIcons, layerIcons } from "./icon-map";
@@ -38,9 +39,10 @@ function SideCard({
 }: {
   title: string;
   icon: React.ReactNode;
-  items: readonly { icon: string; label: string }[];
+  items: readonly { icon: string; label: string | Localized }[];
   extra?: React.ReactNode;
 }) {
+  const { t } = useLocale();
   return (
     <div className="card relative z-10 flex flex-col items-center gap-2 px-2 py-3 text-center">
       <span className="text-primary">{icon}</span>
@@ -50,11 +52,11 @@ function SideCard({
           const Icon = diagramIcons[item.icon];
           return (
             <li
-              key={item.label}
+              key={item.icon}
               className="flex items-center gap-1.5 rounded-md border border-line bg-white px-1.5 py-1.5 text-left text-[9px] font-semibold leading-tight text-ink-soft"
             >
               <Icon size={12} className="size-3 shrink-0 text-primary" />
-              {item.label}
+              {t(item.label)}
             </li>
           );
         })}
@@ -148,11 +150,11 @@ export function ArchitectureDiagram({ activeLayer }: { activeLayer: LayerId }) {
       </div>
 
       {/* Baris tengah: integrasi | layer | kapabilitas */}
-      <div className="relative mt-1 grid grid-cols-2 gap-3 md:grid-cols-[88px_22px_1fr_22px_88px] md:items-center md:gap-0">
+      <div className="relative mt-1 grid grid-cols-2 gap-3 md:grid-cols-[100px_22px_1fr_22px_100px] md:items-center md:gap-0">
         {/* Garis U yang menghubungkan sisi kiri & kanan ke infrastruktur */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-[34px] left-[44px] right-[44px] top-1/2 hidden rounded-b-[36px] border-x-2 border-b-2 border-primary/25 md:block"
+          className="pointer-events-none absolute -bottom-[34px] left-[50px] right-[50px] top-1/2 hidden rounded-b-[36px] border-x-2 border-b-2 border-primary/25 md:block"
         />
 
         <div className="order-2 md:order-none">

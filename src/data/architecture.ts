@@ -63,12 +63,12 @@ export const integrations = [
   { icon: "link", label: "API" },
 ] as const;
 
-export const capabilities = [
+export const capabilities: { icon: string; label: string | Localized }[] = [
   { icon: "shield", label: "Security (RBAC)" },
   { icon: "activity", label: "Monitoring" },
   { icon: "infinity", label: "CI/CD" },
-  { icon: "container", label: "Container" },
-] as const;
+  { icon: "map", label: { id: "Geospasial (GIS)", en: "Geospatial (GIS)" } },
+];
 
 export const infrastructure = [
   { icon: "docker", label: "Docker" },
