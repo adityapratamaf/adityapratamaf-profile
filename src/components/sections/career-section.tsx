@@ -31,6 +31,7 @@ export function CareerSection() {
       <SectionHeader
         eyebrow={ui.career.eyebrow}
         title={ui.career.title}
+        highlight={ui.career.highlight}
         description={ui.career.description}
       />
 

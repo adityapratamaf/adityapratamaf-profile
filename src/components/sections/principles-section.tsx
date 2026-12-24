@@ -447,6 +447,7 @@ export function PrinciplesSection() {
       <SectionHeader
         eyebrow={ui.principles.eyebrow}
         title={ui.principles.title}
+        highlight={ui.principles.highlight}
         description={ui.principles.description}
       />
 

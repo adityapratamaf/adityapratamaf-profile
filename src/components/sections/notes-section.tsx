@@ -15,6 +15,7 @@ export function NotesSection() {
       <SectionHeader
         eyebrow={ui.notes.eyebrow}
         title={ui.notes.title}
+        highlight={ui.notes.highlight}
         description={ui.notes.description}
         aside={
           <a

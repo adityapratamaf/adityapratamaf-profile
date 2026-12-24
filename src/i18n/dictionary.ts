@@ -35,6 +35,7 @@ export const ui = {
   portfolio: {
     eyebrow: { id: "Portofolio", en: "Portfolio" },
     title: { id: "Sistem Produksi Teruji", en: "Proven Production Systems" },
+    highlight: { id: "Teruji", en: "Proven" },
     description: {
       id: "Berbagai proyek sistem digital yang telah dikembangkan dan digunakan dalam lingkungan produksi.",
       en: "Digital system projects that have been built and are running in production environments.",
@@ -45,6 +46,7 @@ export const ui = {
   competencies: {
     eyebrow: { id: "Kompetensi", en: "Competencies" },
     title: { id: "Technical Toolbox & Competencies", en: "Technical Toolbox & Competencies" },
+    highlight: { id: "Competencies", en: "Competencies" },
     description: {
       id: "Tools, framework, dan teknologi yang saya gunakan untuk membangun solusi digital end-to-end.",
       en: "Tools, frameworks, and technologies I use to build end-to-end digital solutions.",
@@ -53,6 +55,7 @@ export const ui = {
   principles: {
     eyebrow: { id: "Prinsip Kerja", en: "Working Principles" },
     title: { id: "Cara Saya Membangun Sistem", en: "How I Build Systems" },
+    highlight: { id: "Sistem", en: "Systems" },
     description: {
       id: "Alur dan prinsip yang saya terapkan dalam setiap pengembangan sistem, dari kebutuhan hingga operasional.",
       en: "The workflow and principles I apply to every system I build, from requirements to operations.",
@@ -61,6 +64,7 @@ export const ui = {
   career: {
     eyebrow: { id: "Perjalanan Karier", en: "Career Path" },
     title: { id: "Career Journey", en: "Career Journey" },
+    highlight: { id: "Journey", en: "Journey" },
     description: {
       id: "Perjalanan profesional saya dalam membangun solusi digital di berbagai proyek enterprise.",
       en: "My professional journey building digital solutions across enterprise projects.",
@@ -73,6 +77,7 @@ export const ui = {
   notes: {
     eyebrow: { id: "Catatan Teknis", en: "Technical Notes" },
     title: { id: "Technical Notes & Writing", en: "Technical Notes & Writing" },
+    highlight: { id: "Writing", en: "Writing" },
     description: {
       id: "Tulisan, eksplorasi teknis, dan catatan pengembangan seputar teknologi, arsitektur, dan pengalaman saya.",
       en: "Writing, technical explorations, and development notes on technology, architecture, and my experience.",

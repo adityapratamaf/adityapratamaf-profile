@@ -39,7 +39,7 @@ export function ContactSection() {
           <div>
             <h2 className="flex flex-wrap items-center gap-3 text-[44px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-[56px]">
               {t(ui.contact.titleLead)}
-              <span className="rounded-xl bg-ink px-3 pb-2 pt-1 text-white">{t(ui.contact.titleBox)}</span>
+              <span className="rounded-xl bg-primary px-3 pb-2 pt-1 text-white">{t(ui.contact.titleBox)}</span>
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
               {t(ui.contact.descriptionLine1)}

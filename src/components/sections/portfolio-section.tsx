@@ -13,6 +13,7 @@ export function PortfolioSection() {
       <SectionHeader
         eyebrow={ui.portfolio.eyebrow}
         title={ui.portfolio.title}
+        highlight={ui.portfolio.highlight}
         description={ui.portfolio.description}
         aside={
           <p className="text-[13px] font-bold text-ink sm:pb-6">

@@ -24,6 +24,7 @@ export function CompetenciesSection() {
       <SectionHeader
         eyebrow={ui.competencies.eyebrow}
         title={ui.competencies.title}
+        highlight={ui.competencies.highlight}
         description={ui.competencies.description}
       />
       <div className="mt-6 grid gap-4 md:grid-cols-2">

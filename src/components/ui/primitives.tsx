@@ -18,12 +18,26 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 type SectionHeaderProps = {
   eyebrow: Localized;
   title: Localized;
+  /** Bagian judul yang diberi warna aksen biru (harus ada di dalam teks judul). */
+  highlight?: Localized;
   description?: Localized;
   aside?: ReactNode;
   className?: string;
 };
 
-export function SectionHeader({ eyebrow, title, description, aside, className }: SectionHeaderProps) {
+function HighlightedTitle({ text, highlight }: { text: string; highlight?: string }) {
+  const index = highlight ? text.indexOf(highlight) : -1;
+  if (!highlight || index === -1) return text;
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="text-primary">{highlight}</span>
+      {text.slice(index + highlight.length)}
+    </>
+  );
+}
+
+export function SectionHeader({ eyebrow, title, highlight, description, aside, className }: SectionHeaderProps) {
   const { t } = useLocale();
   return (
     <Reveal
@@ -35,7 +49,7 @@ export function SectionHeader({ eyebrow, title, description, aside, className }:
       <div>
         <Eyebrow>{t(eyebrow)}</Eyebrow>
         <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[34px]">
-          {t(title)}
+          <HighlightedTitle text={t(title)} highlight={highlight && t(highlight)} />
         </h2>
         {description && <p className="mt-2 text-sm text-muted">{t(description)}</p>}
       </div>
