@@ -75,6 +75,27 @@ export function AzureIcon(props: IconProps) {
   );
 }
 
+export function AwsIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} viewBox="0 0 32 24">
+      <text
+        x="16"
+        y="13"
+        textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="12.5"
+        fontWeight="700"
+        letterSpacing="-0.4"
+        fill="#232F3E"
+      >
+        aws
+      </text>
+      <path d="M4 16.2c6.8 4 16.6 4.2 23.2.4" stroke="#FF9900" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <path d="M24.6 15.2l3.2.9-1 3.1" stroke="#FF9900" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function VercelIcon(props: IconProps) {
   return (
     <svg {...base(props)} fill="currentColor">

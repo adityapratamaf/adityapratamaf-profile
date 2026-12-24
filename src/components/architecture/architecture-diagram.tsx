@@ -198,7 +198,7 @@ export function ArchitectureDiagram({ activeLayer }: { activeLayer: LayerId }) {
       {/* Infrastruktur & platform */}
       <div className="mt-5 flex flex-col items-center md:mt-6">
         <Pill icon={<Cloud className="size-3.5" />}>{t(ui.architecture.infrastructure)}</Pill>
-        <div className="card -mt-3 grid w-full max-w-[340px] grid-cols-4 divide-x divide-line px-2 pb-3 pt-6">
+        <div className="card -mt-3 grid w-full max-w-[420px] grid-cols-5 divide-x divide-line px-2 pb-3 pt-6">
           {infrastructure.map((item) => {
             const Icon = diagramIcons[item.icon];
             return (

@@ -44,6 +44,6 @@ export const competencies: Competency[] = [
       id: "Deployment, otomasi, dan pengelolaan infrastruktur yang andal dan efisien.",
       en: "Reliable and efficient deployment, automation, and infrastructure management.",
     },
-    tools: ["Docker", "Azure DevOps", "CI/CD", "Vercel"],
+    tools: ["Docker", "Azure DevOps", "AWS", "Git", "CI/CD", "Vercel"],
   },
 ];

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { ComponentType } from "react";
 import {
+  AwsIcon,
   AzureIcon,
   DockerIcon,
   PostgresIcon,
@@ -46,6 +47,7 @@ export const diagramIcons: Record<string, AnyIcon> = {
   server: Server,
   docker: DockerIcon,
   azure: AzureIcon,
+  aws: AwsIcon,
   vercel: VercelIcon,
 };
 

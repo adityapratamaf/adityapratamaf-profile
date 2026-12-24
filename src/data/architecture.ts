@@ -58,21 +58,22 @@ export const layers: Layer[] = [
 ];
 
 export const integrations = [
-  { icon: "box", label: "iProc" },
+  { icon: "box", label: "ERP" },
   { icon: "database", label: "DWH" },
-  { icon: "link", label: "API Partner" },
+  { icon: "link", label: "API" },
 ] as const;
 
 export const capabilities = [
   { icon: "shield", label: "Security (RBAC)" },
   { icon: "activity", label: "Monitoring" },
   { icon: "infinity", label: "CI/CD" },
-  { icon: "container", label: "Container (Docker)" },
+  { icon: "container", label: "Container" },
 ] as const;
 
 export const infrastructure = [
   { icon: "docker", label: "Docker" },
   { icon: "azure", label: "Azure" },
+  { icon: "aws", label: "AWS" },
   { icon: "vercel", label: "Vercel" },
   { icon: "server", label: "On-Premise" },
 ] as const;
