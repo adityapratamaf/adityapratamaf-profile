@@ -101,9 +101,10 @@ export function HeroSection() {
             aria-hidden
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-[12%] top-[3%] h-[80%] w-[44%]"
+            className="absolute right-[6%] top-[3%] h-[63%] w-[44%]"
           >
-            <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-b from-primary-light via-primary to-primary-strong/70 shadow-2xl shadow-primary/30" />
+            {/* Berhenti sebelum area foto yang memudar (70%) agar seluruh kotak tertutup foto */}
+            <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-br from-[#3b82f6] via-primary to-primary-strong shadow-[0_24px_48px_-20px_rgb(37_99_235/0.55)]" />
           </motion.div>
           {/* Foto cutout (PNG transparan) hitam-putih, memudar di bagian bawah */}
           <Image
