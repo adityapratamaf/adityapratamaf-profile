@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Mail, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { LogoMark } from "@/components/icons/brand-icons";
 import { navItems } from "@/data/navigation";
-import { mailto, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { ui } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/locale-provider";
 import { locales } from "@/i18n/types";
@@ -96,13 +96,6 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitch />
-          <a
-            href={mailto}
-            className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primary"
-          >
-            <Mail className="size-4" />
-            {t(ui.nav.contact)}
-          </a>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -143,15 +136,6 @@ export function Navbar() {
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
-                <a
-                  href={mailto}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white"
-                >
-                  <Mail className="size-4" />
-                  {t(ui.nav.contact)}
-                </a>
-              </li>
             </ul>
           </motion.div>
         )}
