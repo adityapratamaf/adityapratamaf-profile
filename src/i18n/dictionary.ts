@@ -65,6 +65,10 @@ export const ui = {
       id: "Perjalanan profesional saya dalam membangun solusi digital di berbagai proyek enterprise.",
       en: "My professional journey building digital solutions across enterprise projects.",
     },
+    current: { id: "Current", en: "Current" },
+    keyWork: { id: "Key Work", en: "Key Work" },
+    snapshot: { id: "Career Snapshot", en: "Career Snapshot" },
+    coreFocus: { id: "Core Focus", en: "Core Focus" },
   },
   notes: {
     eyebrow: { id: "Catatan Teknis", en: "Technical Notes" },

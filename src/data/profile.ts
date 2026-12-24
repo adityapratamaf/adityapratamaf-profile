@@ -31,7 +31,6 @@ export const profile = {
   images: {
     // PNG berlatar transparan (cutout) agar tampil di depan bentuk biru.
     hero: heroPhoto,
-    career: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7",
   },
   year: 2026,
 };
