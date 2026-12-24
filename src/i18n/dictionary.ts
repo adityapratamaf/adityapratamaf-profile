@@ -54,8 +54,8 @@ export const ui = {
     eyebrow: { id: "Prinsip Kerja", en: "Working Principles" },
     title: { id: "Cara Saya Membangun Sistem", en: "How I Build Systems" },
     description: {
-      id: "Pendekatan dan prinsip yang saya terapkan dalam setiap pengembangan sistem.",
-      en: "The approach and principles I apply to every system I build.",
+      id: "Alur dan prinsip yang saya terapkan dalam setiap pengembangan sistem, dari kebutuhan hingga operasional.",
+      en: "The workflow and principles I apply to every system I build, from requirements to operations.",
     },
   },
   career: {
