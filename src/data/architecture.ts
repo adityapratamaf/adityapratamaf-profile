@@ -1,0 +1,78 @@
+import type { Localized } from "@/i18n/types";
+
+export type LayerId = "application" | "service" | "domain" | "data";
+export type LayerTone = "blue" | "purple" | "orange" | "solid";
+
+export type Layer = {
+  id: LayerId;
+  tone: LayerTone;
+  title: string;
+  /** Chip di dalam diagram. */
+  chips: string[];
+  /** Deskripsi singkat di kartu sebelah kanan diagram. */
+  summary: string;
+};
+
+export const architectureHighlights: Localized[] = [
+  { id: "Modular & Scalable", en: "Modular & Scalable" },
+  { id: "Terintegrasi (API & Data)", en: "Integrated (API & Data)" },
+  { id: "Siap untuk Analitik & AI", en: "Ready for Analytics & AI" },
+];
+
+export const channels = [
+  { icon: "laptop", label: "Web App" },
+  { icon: "smartphone", label: "Mobile Web" },
+  { icon: "chart", label: "Dashboard" },
+  { icon: "store", label: "POS" },
+] as const;
+
+export const layers: Layer[] = [
+  {
+    id: "application",
+    tone: "blue",
+    title: "Application Layer",
+    chips: ["Web App", "POS", "Dashboard", "Mobile Web"],
+    summary: "Web App, POS, Dashboard, Mobile Web",
+  },
+  {
+    id: "service",
+    tone: "purple",
+    title: "Service & Integration Layer",
+    chips: ["REST API", "Message Queue", "External Integration"],
+    summary: "REST API, Message Queue, External Integration",
+  },
+  {
+    id: "domain",
+    tone: "orange",
+    title: "Domain & Business Layer",
+    chips: ["Business Services", "CQRS", "Domain Model", "Laravel / .NET"],
+    summary: "Business Services (Laravel / .NET), CQRS, Domain Model",
+  },
+  {
+    id: "data",
+    tone: "solid",
+    title: "Data & Analytics Layer",
+    chips: ["PostgreSQL", "SQL Server", "Data Warehouse", "BI & Analytics"],
+    summary: "PostgreSQL, SQL Server, Data Warehouse, Data Mart, BI & Analytics",
+  },
+];
+
+export const integrations = [
+  { icon: "box", label: "iProc" },
+  { icon: "database", label: "DWH" },
+  { icon: "link", label: "API Partner" },
+] as const;
+
+export const capabilities = [
+  { icon: "shield", label: "Security (RBAC)" },
+  { icon: "activity", label: "Monitoring" },
+  { icon: "infinity", label: "CI/CD" },
+  { icon: "container", label: "Container (Docker)" },
+] as const;
+
+export const infrastructure = [
+  { icon: "docker", label: "Docker" },
+  { icon: "azure", label: "Azure" },
+  { icon: "vercel", label: "Vercel" },
+  { icon: "server", label: "On-Premise" },
+] as const;

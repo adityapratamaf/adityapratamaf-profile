@@ -1,141 +1,136 @@
 "use client";
 
-import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Mail,
-} from "lucide-react";
+import Image from "next/image";
 import { motion } from "motion/react";
+import { ArrowRight, Layers, Mail, MapPin } from "lucide-react";
+import { mailto, profile } from "@/data/profile";
+import { ui } from "@/i18n/dictionary";
+import { useLocale } from "@/i18n/locale-provider";
 
-export default function HeroSection() {
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function fadeUp(delay: number) {
+  return {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease },
+  };
+}
+
+export function HeroSection() {
+  const { t } = useLocale();
+
+  const info = [
+    {
+      icon: <MapPin className="size-5 text-primary" strokeWidth={2} />,
+      label: t(ui.hero.location),
+      value: t(profile.location),
+    },
+    {
+      icon: (
+        <span className="relative grid size-5 place-items-center">
+          <span className="absolute size-2.5 animate-ping rounded-full bg-success/50" />
+          <span className="size-2.5 rounded-full bg-success" />
+        </span>
+      ),
+      label: t(ui.hero.availability),
+      value: t(profile.availability),
+    },
+    {
+      icon: <Layers className="size-5 text-primary" strokeWidth={2} />,
+      label: t(ui.hero.coreDomains),
+      value: profile.coreDomains,
+    },
+  ];
+
   return (
-    <section
-      id="home"
-      className="container-shell section-spacing"
-    >
-      <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+    <section id="beranda" className="relative -mt-16 overflow-hidden pt-16">
+      <div aria-hidden className="bg-waves pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
-        {/* Introduction */}
+      <div className="container-shell relative grid items-center gap-10 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-4 lg:pt-4">
+        <div>
+          <motion.p
+            {...fadeUp(0)}
+            className="inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1.5 text-[11px] font-bold text-ink-soft"
+          >
+            <span className="size-2 rounded-full bg-primary" />
+            {profile.role}
+          </motion.p>
+
+          <motion.h1
+            {...fadeUp(0.08)}
+            className="mt-5 text-[34px] font-extrabold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[44px] xl:text-[48px]"
+          >
+            {t(ui.hero.titleLine1)}
+            <br />
+            {t(ui.hero.titleLine2)} <span className="text-primary">{t(ui.hero.titleHighlight)}</span>
+          </motion.h1>
+
+          <motion.p {...fadeUp(0.16)} className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-ink-soft/80">
+            {t(profile.intro)}
+          </motion.p>
+
+          <motion.div {...fadeUp(0.24)} className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#portofolio"
+              className="group inline-flex items-center gap-3 rounded-lg bg-ink px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-ink/15 transition-colors hover:bg-primary"
+            >
+              {t(ui.hero.viewPortfolio)}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href={mailto}
+              className="inline-flex items-center gap-2.5 rounded-lg border border-ink/15 bg-white px-5 py-3 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+            >
+              <Mail className="size-4" />
+              {t(ui.nav.contact)}
+            </a>
+          </motion.div>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="text-xs font-semibold text-emerald-700">
-              Available for Opportunities
-            </span>
-          </div>
-
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Hello, I'm Aditya Febriono
-          </p>
-
-          <h1 className="max-w-3xl text-5xl font-bold leading-[1.12] tracking-tight md:text-6xl xl:text-7xl">
-            Building Digital Solutions
-            <span className="text-gradient block">
-              That Make an Impact.
-            </span>
-          </h1>
-
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-500 md:text-lg">
-            Software Engineer focused on building scalable
-            applications, designing system architectures,
-            and delivering impactful digital solutions.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              Explore My Work
-              <ArrowUpRight size={18} />
-            </Link>
-
-            <Link
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary"
-            >
-              Get in Touch
-            </Link>
-          </div>
-
-          <div className="mt-12 flex items-center gap-5">
-            <Link
-              href="https://github.com/"
-              target="_blank"
-              aria-label="GitHub"
-              className="text-slate-400 transition hover:text-primary"
-            >
-            </Link>
-
-            <Link
-              href="https://linkedin.com/"
-              target="_blank"
-              aria-label="LinkedIn"
-              className="text-slate-400 transition hover:text-primary"
-            >
-            </Link>
-
-            <Link
-              href="mailto:hello@example.com"
-              aria-label="Email"
-              className="text-slate-400 transition hover:text-primary"
-            >
-              <Mail size={21} />
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Profile Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative mx-auto w-full max-w-md"
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+          className="relative isolate mx-auto aspect-square w-full max-w-[440px] lg:mr-0"
         >
-          <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-indigo-100 blur-3xl" />
-          <div className="absolute -bottom-5 -left-5 h-40 w-40 rounded-full bg-blue-100 blur-3xl" />
-
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-slate-100 bg-gradient-to-br from-indigo-100 via-white to-blue-100 p-8">
-            <div className="flex h-full flex-col justify-between">
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Software Engineer
-              </span>
-
-              <div>
-                <p className="text-4xl font-bold tracking-tight text-slate-900">
-                  ADITYA
-                </p>
-                <p className="text-4xl font-bold tracking-tight text-primary">
-                  FEBRIONO.
-                </p>
-                <p className="mt-4 text-sm text-slate-500">
-                  Engineering ideas into digital solutions.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -bottom-6 -left-8 hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-xl shadow-indigo-100/50 sm:block">
-            <p className="text-xs text-slate-400">
-              Core Focus
-            </p>
-            <p className="mt-1 font-semibold text-slate-800">
-              Software Architecture
-            </p>
-          </div>
+          <div aria-hidden className="absolute -right-16 top-1/4 -z-10 size-72 rounded-full bg-primary/15 blur-3xl" />
+          {/* Latar biru miring */}
+          {/* motion mengatur transform sendiri, jadi skew diletakkan di elemen dalam */}
+          <motion.div
+            aria-hidden
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute right-[12%] top-[3%] h-[80%] w-[44%]"
+          >
+            <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-b from-[#6b75ff] via-[#3f4bf6] to-[#2f3cf2]/70 shadow-2xl shadow-primary/30" />
+          </motion.div>
+          {/* Foto hitam-putih; latar terang foto "hilang" lewat mix-blend-multiply */}
+          <Image
+            src={profile.images.hero}
+            alt={profile.name}
+            fill
+            preload
+            sizes="(min-width: 1024px) 440px, 90vw"
+            className="object-cover object-[50%_20%] grayscale brightness-[1.22] contrast-[1.3] mix-blend-multiply [mask-composite:intersect] [mask-image:radial-gradient(ellipse_75%_85%_at_55%_40%,black_55%,transparent_100%),linear-gradient(to_bottom,black_72%,transparent_100%)]"
+          />
         </motion.div>
-
       </div>
 
-      <div className="mt-24 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-widest text-slate-400">
-        <ArrowDown size={15} />
-        Scroll to explore
-      </div>
+      <motion.ul
+        {...fadeUp(0.35)}
+        className="container-shell relative mt-8 grid gap-5 pb-4 sm:grid-cols-3 lg:mt-2"
+      >
+        {info.map((item) => (
+          <li key={item.label} className="flex items-start gap-3">
+            <span className="mt-0.5 grid size-6 shrink-0 place-items-center">{item.icon}</span>
+            <div>
+              <p className="text-[13px] font-bold text-ink">{item.label}</p>
+              <p className="mt-0.5 text-xs text-muted">{item.value}</p>
+            </div>
+          </li>
+        ))}
+      </motion.ul>
     </section>
   );
 }
