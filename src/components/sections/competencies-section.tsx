@@ -1,6 +1,7 @@
 "use client";
 
-import { Cloud, CodeXml, Database, Monitor, type LucideIcon } from "lucide-react";
+import { Cloud, CodeXml, Database, Layers, Monitor, ShieldCheck, type LucideIcon } from "lucide-react";
+import { TechIcon } from "@/components/icons/tech-icons";
 import { Chip, SectionHeader } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/reveal";
 import { competencies, type CompetencyIcon } from "@/data/competencies";
@@ -10,8 +11,10 @@ import { useLocale } from "@/i18n/locale-provider";
 const icons: Record<CompetencyIcon, LucideIcon> = {
   code: CodeXml,
   monitor: Monitor,
+  layers: Layers,
   database: Database,
   cloud: Cloud,
+  shield: ShieldCheck,
 };
 
 export function CompetenciesSection() {
@@ -35,7 +38,8 @@ export function CompetenciesSection() {
                   <p className="mt-1 max-w-[300px] text-[12.5px] leading-relaxed text-muted">{t(item.description)}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {item.tools.map((tool) => (
-                      <Chip key={tool} className="px-3">
+                      <Chip key={tool} className="gap-1.5 px-2.5">
+                        <TechIcon name={tool} />
                         {tool}
                       </Chip>
                     ))}
