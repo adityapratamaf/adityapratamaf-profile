@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 import { Reveal } from "@/components/ui/reveal";
 import { mailto, profile } from "@/data/profile";
 import { ui } from "@/i18n/dictionary";
@@ -19,6 +19,12 @@ const channels = [
     value: profile.socials.linkedin.label,
     href: profile.socials.linkedin.url,
     icon: <LinkedinIcon size={22} />,
+  },
+  {
+    label: "Instagram",
+    value: profile.socials.instagram.label,
+    href: profile.socials.instagram.url,
+    icon: <InstagramIcon size={22} />,
   },
   {
     label: "GitHub",
@@ -58,9 +64,9 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ul className="mt-12 grid gap-6 pb-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+          <ul className="mt-12 grid gap-6 pb-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
             {channels.map((c) => (
-              <li key={c.label} className="sm:px-6 sm:first:pl-0">
+              <li key={c.label} className="lg:px-6 lg:first:pl-0">
                 <a
                   href={c.href}
                   target={c.href.startsWith("mailto:") ? undefined : "_blank"}

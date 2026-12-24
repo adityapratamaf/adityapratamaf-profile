@@ -6,7 +6,7 @@ import heroPhoto from "../../public/photo/adityapratamaf.png";
 export const profile = {
   name: "Aditya Febriono",
   role: "Software Engineer · Solution Architect",
-  email: "adityapratamaf18@gmail.com",
+  email: "adityapratamaf@outlook.com",
   intro: {
     id: "Saya Aditya Febriono, seorang Software Engineer dengan fokus pada pengembangan sistem enterprise, integrasi data, dan solusi digital yang memberikan nilai nyata bagi bisnis.",
     en: "I’m Aditya Febriono, a Software Engineer focused on building enterprise systems, data integration, and digital solutions that deliver real value to businesses.",
@@ -20,12 +20,13 @@ export const profile = {
     en: "Open for Projects",
   } satisfies Localized,
   coreDomains: {
-    id: "Enterprise Systems, Geospasial, Analytics, Event Platform",
-    en: "Enterprise Systems, Geospatial, Analytics, Event Platform",
+    id: "Enterprise Application, Data Platform, Geospasial, Analytics",
+    en: "Enterprise Application, Data Platform, Geospatial, Analytics",
   } satisfies Localized,
   socials: {
-    linkedin: { label: "linkedin.com/in/adityafebriono", url: "https://linkedin.com/in/adityafebriono" },
-    github: { label: "github.com/adityafebriono", url: "https://github.com/adityafebriono" },
+    linkedin: { label: "linkedin.com/in/adityapratamaf", url: "https://www.linkedin.com/in/adityapratamaf/" },
+    instagram: { label: "instagram.com/adityapratamaf", url: "https://www.instagram.com/adityapratamaf/" },
+    github: { label: "github.com/adityapratamaf", url: "https://github.com/adityapratamaf" },
     youtube: { label: "YouTube", url: "https://youtube.com" },
   },
   images: {
