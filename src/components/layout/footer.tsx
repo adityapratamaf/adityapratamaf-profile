@@ -1,15 +1,17 @@
 "use client";
 
-import { Heart, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon, LogoMark, YoutubeIcon } from "@/components/icons/brand-icons";
+import Image from "next/image";
+import { Mail } from "lucide-react";
+import { GithubIcon, InstagramIcon, LinkedinIcon, LogoMark } from "@/components/icons/brand-icons";
 import { mailto, profile } from "@/data/profile";
 import { ui } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/locale-provider";
+import mediaineLogo from "../../../public/logo/logo.png";
 
 const socials = [
   { label: "GitHub", href: profile.socials.github.url, Icon: GithubIcon },
   { label: "LinkedIn", href: profile.socials.linkedin.url, Icon: LinkedinIcon },
-  { label: "YouTube", href: profile.socials.youtube.url, Icon: YoutubeIcon },
+  { label: "Instagram", href: profile.socials.instagram.url, Icon: InstagramIcon },
 ];
 
 export function Footer() {
@@ -49,9 +51,9 @@ export function Footer() {
         <p>
           © {profile.year} {profile.name}. {t(ui.footer.rights)}
         </p>
-        <p className="flex items-center gap-1.5">
-          {t(ui.footer.builtWith)} Next.js <span aria-hidden="true">·</span> Tailwind CSS
-          <Heart className="size-3.5 fill-red-500 text-red-500" />
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {t(ui.footer.partnership)}
+          <Image src={mediaineLogo} alt="Mediaine" className="h-4 w-auto" />
         </p>
       </div>
     </footer>

@@ -27,7 +27,6 @@ export const profile = {
     linkedin: { label: "linkedin.com/in/adityapratamaf", url: "https://www.linkedin.com/in/adityapratamaf/" },
     instagram: { label: "instagram.com/adityapratamaf", url: "https://www.instagram.com/adityapratamaf/" },
     github: { label: "github.com/adityapratamaf", url: "https://github.com/adityapratamaf" },
-    youtube: { label: "YouTube", url: "https://youtube.com" },
   },
   images: {
     // PNG berlatar transparan (cutout) agar tampil di depan bentuk biru.

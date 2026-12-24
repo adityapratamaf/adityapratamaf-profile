@@ -99,6 +99,9 @@ export const ui = {
   },
   footer: {
     rights: { id: "Hak cipta dilindungi.", en: "All rights reserved." },
-    builtWith: { id: "Built with", en: "Built with" },
+    partnership: {
+      id: "Digital Experience in Partnership with",
+      en: "Digital Experience in Partnership with",
+    },
   },
 } as const;

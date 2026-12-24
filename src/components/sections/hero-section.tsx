@@ -86,14 +86,14 @@ export function HeroSection() {
           <motion.div {...fadeUp(0.24)} className="mt-8 flex flex-wrap gap-3">
             <a
               href="#portofolio"
-              className="group inline-flex items-center gap-3 rounded-lg bg-ink px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-ink/15 transition-colors hover:bg-primary"
+              className="btn-primary group inline-flex items-center gap-3 rounded-lg px-5 py-3 text-[13px] font-semibold"
             >
               {t(ui.hero.viewPortfolio)}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href={mailto}
-              className="inline-flex items-center gap-2.5 rounded-lg border border-ink/15 bg-white px-5 py-3 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-ink/15 bg-white px-5 py-3 text-[13px] font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-[0_10px_24px_-14px_rgb(37_99_235/0.45)]"
             >
               <Mail className="size-4" />
               {t(ui.nav.contact)}

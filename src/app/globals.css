@@ -92,6 +92,20 @@ body {
   }
 }
 
+/* Tombol aksi utama: biru + glow lembut; hover biru gelap, glow membesar, naik sedikit */
+@utility btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgb(37 99 235 / 0.6);
+  transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s;
+
+  &:hover {
+    background: var(--primary-strong);
+    box-shadow: 0 16px 34px -12px rgb(37 99 235 / 0.7);
+    transform: translateY(-2px);
+  }
+}
+
 @utility card {
   background: var(--surface);
   border: 1px solid var(--line);

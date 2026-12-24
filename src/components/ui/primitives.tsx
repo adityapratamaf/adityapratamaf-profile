@@ -79,11 +79,11 @@ export function ArrowSquare({ label, href, className }: { label: string; href?: 
       aria-label={label}
       onClick={href ? undefined : (e) => e.preventDefault()}
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg hover:shadow-primary/30",
+        "group/arrow grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg hover:shadow-primary/30",
         className,
       )}
     >
-      <ArrowUpRight className="size-4" strokeWidth={2.4} />
+      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/arrow:-translate-y-px group-hover/arrow:translate-x-px" strokeWidth={2.4} />
     </a>
   );
 }

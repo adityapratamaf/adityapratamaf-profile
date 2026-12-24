@@ -55,7 +55,7 @@ export function ContactSection() {
           </div>
           <a
             href={mailto}
-            className="group inline-flex items-center gap-3 self-start rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-ink/20 transition-colors hover:bg-primary md:mr-6 md:self-center"
+            className="btn-primary group inline-flex items-center gap-3 self-start rounded-lg px-6 py-3.5 text-sm font-semibold md:mr-6 md:self-center"
           >
             <Mail className="size-4" />
             {t(ui.nav.contact)}
