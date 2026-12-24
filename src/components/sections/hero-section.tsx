@@ -39,7 +39,7 @@ export function HeroSection() {
     {
       icon: <Layers className="size-5 text-primary" strokeWidth={2} />,
       label: t(ui.hero.coreDomains),
-      value: profile.coreDomains,
+      value: t(profile.coreDomains),
     },
   ];
 

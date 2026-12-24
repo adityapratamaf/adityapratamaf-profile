@@ -16,7 +16,10 @@ export const profile = {
     id: "Terbuka untuk Proyek",
     en: "Open for Projects",
   } satisfies Localized,
-  coreDomains: "iProc, Geospasial, Analytics, Event Platform",
+  coreDomains: {
+    id: "Enterprise Systems, Geospasial, Analytics, Event Platform",
+    en: "Enterprise Systems, Geospatial, Analytics, Event Platform",
+  } satisfies Localized,
   socials: {
     linkedin: { label: "linkedin.com/in/adityafebriono", url: "https://linkedin.com/in/adityafebriono" },
     github: { label: "github.com/adityafebriono", url: "https://github.com/adityafebriono" },
