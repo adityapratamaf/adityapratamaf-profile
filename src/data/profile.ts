@@ -9,8 +9,8 @@ export const profile = {
     en: "I’m Aditya Febriono, a Software Engineer focused on building enterprise systems, data integration, and digital solutions that deliver real value to businesses.",
   } satisfies Localized,
   location: {
-    id: "East Java, Indonesia (WIB)",
-    en: "East Java, Indonesia (WIB)",
+    id: "Jakarta, Indonesia",
+    en: "Jakarta, Indonesia",
   } satisfies Localized,
   availability: {
     id: "Terbuka untuk Proyek",

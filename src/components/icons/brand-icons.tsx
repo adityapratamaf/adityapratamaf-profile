@@ -77,7 +77,8 @@ export function AzureIcon(props: IconProps) {
 
 export function AwsIcon(props: IconProps) {
   return (
-    <svg {...base(props)} viewBox="0 0 32 24">
+    // viewBox dipotong rapat ke isi logo supaya tampil sebesar ikon lain.
+    <svg {...base(props)} viewBox="3 3 26 18" overflow="visible">
       <text
         x="16"
         y="13"
