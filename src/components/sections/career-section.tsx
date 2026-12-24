@@ -57,7 +57,7 @@ export function CareerSection() {
                 className={cn(
                   "relative z-10 mt-[30px] size-5 rounded-full border-2 bg-background",
                   item.current
-                    ? "border-primary bg-primary shadow-[0_0_0_5px_rgb(47_60_242/0.15)]"
+                    ? "border-primary bg-primary shadow-[0_0_0_5px_rgb(37_99_235/0.15)]"
                     : "border-primary",
                 )}
               />
@@ -68,7 +68,7 @@ export function CareerSection() {
                   className={cn(
                     "rounded-xl px-3 py-2 text-center text-[12px] font-extrabold leading-snug md:w-full",
                     item.current
-                      ? "bg-primary text-white shadow-[0_6px_16px_rgb(47_60_242/0.3)]"
+                      ? "bg-gradient-to-br from-primary to-primary-strong text-white shadow-[0_6px_16px_rgb(37_99_235/0.3)]"
                       : "bg-soft text-ink",
                   )}
                 >
@@ -85,7 +85,7 @@ export function CareerSection() {
               <article
                 className={cn(
                   "card col-start-2 grid gap-5 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] md:col-start-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6",
-                  item.current && "border-primary/25 bg-gradient-to-br from-[#eef1ff] to-[#f7f8ff]",
+                  item.current && "border-primary/25 bg-gradient-to-br from-[#eff6ff] to-[#f8fbff]",
                 )}
               >
                 <div className="min-w-0">
@@ -103,7 +103,7 @@ export function CareerSection() {
                   <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{t(item.description)}</p>
                 </div>
 
-                <div className="border-t border-line pt-4 md:w-[230px] md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                <div className="border-t border-line pt-4 md:w-[230px] lg:w-[255px] md:border-l md:border-t-0 md:pl-6 md:pt-0">
                   <span className="inline-block rounded-md bg-soft px-3 py-1 text-[11.5px] font-bold text-primary">
                     {t(ui.career.keyWork)}
                   </span>

@@ -163,7 +163,7 @@ export function ArchitectureDiagram({ activeLayer }: { activeLayer: LayerId }) {
         </div>
         <FlowArrowBoth className="mx-auto hidden md:block" />
 
-        <div className="relative z-10 order-1 col-span-2 rounded-2xl border border-primary/15 bg-white/70 p-2.5 shadow-[0_10px_40px_-20px_rgb(47_60_242/0.35)] backdrop-blur-sm md:order-none md:col-span-1">
+        <div className="relative z-10 order-1 col-span-2 rounded-2xl border border-primary/15 bg-white/70 p-2.5 shadow-[0_10px_40px_-20px_rgb(37_99_235/0.35)] backdrop-blur-sm md:order-none md:col-span-1">
           {layers.map((layer, i) => (
             <Fragment key={layer.id}>
               {i > 0 && <FlowArrowDown className="mx-auto my-0.5 block" height={14} />}

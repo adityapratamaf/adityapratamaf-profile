@@ -8,7 +8,7 @@ export const toneStyles: Record<
   blue: {
     row: "bg-[var(--tone-blue-bg)] border-[var(--tone-blue-line)]",
     icon: "text-[var(--tone-blue-ink)]",
-    activeRing: "shadow-[0_0_0_2px_var(--tone-blue-line),0_12px_30px_-12px_rgb(47_60_242/0.35)]",
+    activeRing: "shadow-[0_0_0_2px_var(--tone-blue-line),0_12px_30px_-12px_rgb(37_99_235/0.35)]",
     badge: "bg-[var(--tone-blue-bg)] text-[var(--tone-blue-ink)] border-[var(--tone-blue-line)]",
     cardActive: "border-l-[var(--tone-blue-ink)]",
   },
@@ -27,9 +27,9 @@ export const toneStyles: Record<
     cardActive: "border-l-[var(--tone-orange-ink)]",
   },
   solid: {
-    row: "bg-gradient-to-r from-[#3f4cff] to-[#2734e0] border-[#2f3cf2]",
+    row: "bg-gradient-to-r from-primary to-primary-strong border-primary-strong",
     icon: "text-white",
-    activeRing: "shadow-[0_0_0_3px_rgb(47_60_242/0.2),0_16px_36px_-12px_rgb(47_60_242/0.6)]",
+    activeRing: "shadow-[0_0_0_3px_rgb(37_99_235/0.2),0_16px_36px_-12px_rgb(37_99_235/0.6)]",
     badge: "bg-[var(--tone-blue-bg)] text-[var(--tone-blue-ink)] border-[var(--tone-blue-line)]",
     cardActive: "border-l-[var(--tone-blue-ink)]",
   },

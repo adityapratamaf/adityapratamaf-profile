@@ -108,13 +108,13 @@ function NodeTile({ icon, small = false }: { icon: FlowIcon; small?: boolean }) 
       {/* Ketebalan ubin */}
       <span
         aria-hidden
-        className={cn("absolute bg-[#c7cef6] [transform:translateY(6px)_rotateX(55deg)_rotateZ(45deg)]", size)}
+        className={cn("absolute bg-[#c3d5f8] [transform:translateY(6px)_rotateX(55deg)_rotateZ(45deg)]", size)}
       />
       {/* Permukaan ubin */}
       <span
         aria-hidden
         className={cn(
-          "absolute border border-[#e2e6fb] bg-white shadow-[0_10px_24px_-8px_rgb(47_60_242/0.45)] transition-colors duration-300 group-hover:border-primary/40 [transform:rotateX(55deg)_rotateZ(45deg)]",
+          "absolute border border-[#dde8fc] bg-white shadow-[0_10px_24px_-8px_rgb(37_99_235/0.45)] transition-colors duration-300 group-hover:border-primary/40 [transform:rotateX(55deg)_rotateZ(45deg)]",
           size,
         )}
       />
@@ -143,7 +143,7 @@ function StepCard({
       className={cn(
         "rounded-2xl border p-4 transition-all duration-300 group-hover:-translate-y-1",
         highlight
-          ? "border-primary bg-primary text-white shadow-[0_18px_40px_-16px_rgb(47_60_242/0.7)]"
+          ? "border-primary-strong bg-gradient-to-br from-primary to-primary-strong text-white shadow-[0_18px_40px_-16px_rgb(37_99_235/0.7)]"
           : "border-line bg-white shadow-[var(--shadow-card)] group-hover:shadow-[var(--shadow-card-hover)]",
         className,
       )}
@@ -240,13 +240,13 @@ function WorkflowRoad() {
       >
         <defs>
           <linearGradient id="wf-road" x1={START.x} y1="0" x2={END.x} y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#8d97ff" />
-            <stop offset="0.5" stopColor="#4a56f7" />
-            <stop offset="1" stopColor="#2f3cf2" />
+            <stop offset="0" stopColor="#7fb2fb" />
+            <stop offset="0.5" stopColor="#2563eb" />
+            <stop offset="1" stopColor="#1d4ed8" />
           </linearGradient>
           <linearGradient id="wf-hill" x1="0" y1="180" x2="0" y2="520" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#e6eaff" />
-            <stop offset="1" stopColor="#e6eaff" stopOpacity="0" />
+            <stop offset="0" stopColor="#e3edff" />
+            <stop offset="1" stopColor="#e3edff" stopOpacity="0" />
           </linearGradient>
           <filter id="wf-blur" x="-10%" y="-50%" width="120%" height="200%">
             <feGaussianBlur stdDeviation="8" />
@@ -259,7 +259,7 @@ function WorkflowRoad() {
         {/* Siklus peningkatan: kembali dari ujung ke titik start */}
         <motion.path
           d={loop}
-          stroke="#2f3cf2"
+          stroke="#2563eb"
           strokeWidth="2.5"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
@@ -269,7 +269,7 @@ function WorkflowRoad() {
         />
         <motion.path
           d={`M ${START.x} ${START.y + 38} L ${START.x - 8} ${START.y + 52} L ${START.x + 8} ${START.y + 52} Z`}
-          fill="#2f3cf2"
+          fill="#2563eb"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -279,7 +279,7 @@ function WorkflowRoad() {
         {/* Jalur utama */}
         <motion.path
           d={road}
-          stroke="#2f3cf2"
+          stroke="#2563eb"
           strokeOpacity="0.22"
           strokeWidth="44"
           strokeLinecap="round"
@@ -314,13 +314,13 @@ function WorkflowRoad() {
         />
         <motion.path
           d={head}
-          fill="#2f3cf2"
+          fill="#2563eb"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 1.45, duration: 0.3 }}
         />
-        <circle cx={START.x} cy={START.y} r="5" fill="#fff" stroke="#c9cffb" strokeWidth="2" />
+        <circle cx={START.x} cy={START.y} r="5" fill="#fff" stroke="#bfd4fb" strokeWidth="2" />
       </svg>
 
       {/* Label Start, Impact & siklus */}
@@ -410,7 +410,7 @@ function WorkflowTimeline() {
         {/* Jalur vertikal */}
         <span
           aria-hidden
-          className="absolute bottom-6 left-[26px] top-0 w-3 rounded-full bg-gradient-to-b from-[#8d97ff] to-primary shadow-[0_0_24px_rgb(47_60_242/0.35)]"
+          className="absolute bottom-6 left-[26px] top-0 w-3 rounded-full bg-gradient-to-b from-primary-light to-primary-strong shadow-[0_0_24px_rgb(37_99_235/0.35)]"
         >
           <span className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-white/80" />
         </span>

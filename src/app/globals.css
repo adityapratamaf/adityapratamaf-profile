@@ -5,18 +5,19 @@
   --surface: #ffffff;
   --ink: #0d1333;
   --ink-soft: #1b2250;
-  --primary: #2f3cf2;
-  --primary-strong: #2330d8;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-light: #60a5fa;
   --muted: #5d6680;
   --line: #e8eaf3;
   --chip: #f1f3f9;
-  --soft: #eef1ff;
+  --soft: #eff6ff;
   --success: #22c55e;
 
   /* Warna layer diagram arsitektur */
-  --tone-blue-bg: #f0f4ff;
-  --tone-blue-line: #d6dfff;
-  --tone-blue-ink: #2f3cf2;
+  --tone-blue-bg: #eff6ff;
+  --tone-blue-line: #dbeafe;
+  --tone-blue-ink: #2563eb;
   --tone-purple-bg: #f4efff;
   --tone-purple-line: #e3d7ff;
   --tone-purple-ink: #7c4dff;
@@ -32,6 +33,7 @@
   --color-ink-soft: var(--ink-soft);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
+  --color-primary-light: var(--primary-light);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-chip: var(--chip);
@@ -40,8 +42,8 @@
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(13 19 51 / 0.04), 0 8px 24px -12px rgb(47 60 242 / 0.12);
-  --shadow-card-hover: 0 2px 4px rgb(13 19 51 / 0.05), 0 18px 40px -16px rgb(47 60 242 / 0.28);
+  --shadow-card: 0 1px 2px rgb(13 19 51 / 0.04), 0 8px 24px -12px rgb(37 99 235 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(13 19 51 / 0.05), 0 18px 40px -16px rgb(37 99 235 / 0.28);
 
   --animate-dash: dash-flow 1.2s linear infinite;
 
@@ -66,7 +68,7 @@ body {
 }
 
 ::selection {
-  background: #dfe3ff;
+  background: #dbeafe;
   color: var(--ink);
 }
 
@@ -90,7 +92,7 @@ body {
 
 /* Garis tipis bergelombang di latar hero dan kontak */
 .bg-waves {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%232f3cf2' stroke-opacity='0.06'%3E%3Cpath d='M0 40 C150 10 300 70 600 30'/%3E%3Cpath d='M0 70 C150 40 300 100 600 60'/%3E%3Cpath d='M0 100 C150 70 300 130 600 90'/%3E%3Cpath d='M0 130 C150 100 300 160 600 120'/%3E%3Cpath d='M0 160 C150 130 300 190 600 150'/%3E%3Cpath d='M0 190 C150 160 300 220 600 180'/%3E%3Cpath d='M0 220 C150 190 300 250 600 210'/%3E%3Cpath d='M0 250 C150 220 300 280 600 240'/%3E%3Cpath d='M0 280 C150 250 300 310 600 270'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%232563eb' stroke-opacity='0.06'%3E%3Cpath d='M0 40 C150 10 300 70 600 30'/%3E%3Cpath d='M0 70 C150 40 300 100 600 60'/%3E%3Cpath d='M0 100 C150 70 300 130 600 90'/%3E%3Cpath d='M0 130 C150 100 300 160 600 120'/%3E%3Cpath d='M0 160 C150 130 300 190 600 150'/%3E%3Cpath d='M0 190 C150 160 300 220 600 180'/%3E%3Cpath d='M0 220 C150 190 300 250 600 210'/%3E%3Cpath d='M0 250 C150 220 300 280 600 240'/%3E%3Cpath d='M0 280 C150 250 300 310 600 270'/%3E%3C/svg%3E");
   background-size: 600px 300px;
 }
 

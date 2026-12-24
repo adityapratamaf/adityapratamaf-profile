@@ -103,7 +103,7 @@ export function HeroSection() {
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="absolute right-[12%] top-[3%] h-[80%] w-[44%]"
           >
-            <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-b from-[#6b75ff] via-[#3f4bf6] to-[#2f3cf2]/70 shadow-2xl shadow-primary/30" />
+            <div className="size-full -skew-x-[14deg] rounded-[26px] bg-gradient-to-b from-primary-light via-primary to-primary-strong/70 shadow-2xl shadow-primary/30" />
           </motion.div>
           {/* Foto cutout (PNG transparan) hitam-putih, memudar di bagian bawah */}
           <Image
