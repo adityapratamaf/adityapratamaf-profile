@@ -29,7 +29,7 @@ export type CareerItem = {
   current?: boolean;
 };
 
-/** Diurutkan dari yang terbaru. 3 teratas tampil, sisanya lewat tombol "View More". */
+/** Diurutkan dari yang terbaru. 2 teratas tampil, sisanya lewat tombol "View More". */
 export const career: CareerItem[] = [
   {
     company: "PT Sigma Cipta Utama",

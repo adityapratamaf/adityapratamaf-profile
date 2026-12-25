@@ -28,7 +28,7 @@ const snapshotIcons: Record<SnapshotIcon, LucideIcon> = {
 };
 
 /** Jumlah posisi yang tampil sebelum tombol "View More". */
-const INITIAL_VISIBLE = 3;
+const INITIAL_VISIBLE = 2;
 
 const rowClass =
   "relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 md:grid-cols-[20px_104px_minmax(0,1fr)] md:gap-x-4";
