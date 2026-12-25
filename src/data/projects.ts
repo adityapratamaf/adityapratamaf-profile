@@ -13,6 +13,8 @@ export type Project = {
   icon: ProjectIcon;
   /** Gambar cover (PNG transparan) di pojok kanan bawah kartu, dari public/project/cover. */
   cover: StaticImageData;
+  /** Label kategori singkat di samping ikon (pengganti nomor urut). */
+  category: Localized;
   title: string;
   tech: string[];
   description: Localized;
@@ -24,6 +26,7 @@ export const projects: Project[] = [
   {
     icon: "satellite",
     cover: remoteSensingCover,
+    category: { id: "Keselamatan Operasi", en: "Operational Safety" },
     title: "Remote Sensing Platform",
     tech: [".NET", "PostGIS", "SQL Server"],
     description: {
@@ -34,6 +37,7 @@ export const projects: Project[] = [
   {
     icon: "layers",
     cover: ipmCover,
+    category: { id: "Distribusi BBM", en: "Fuel Distribution" },
     title: "Integrated Planning & Monitoring (IPM)",
     tech: [".NET", "CQRS", "SQL Server"],
     description: {
@@ -44,6 +48,7 @@ export const projects: Project[] = [
   {
     icon: "search",
     cover: spbuCover,
+    category: { id: "Search & GIS", en: "Search & GIS" },
     title: "SPBU Dashboard & Search Engine",
     tech: ["Elasticsearch", ".NET", "Geospatial"],
     description: {
@@ -54,6 +59,7 @@ export const projects: Project[] = [
   {
     icon: "database",
     cover: inametaCover,
+    category: { id: "Data Upstream", en: "Upstream Data" },
     title: "INAMETA & Integrated Data Management (MDT)",
     tech: [".NET", "Elasticsearch", "RabbitMQ"],
     description: {
@@ -64,6 +70,7 @@ export const projects: Project[] = [
   {
     icon: "warehouse",
     cover: erpCover,
+    category: { id: "ERP & Logistik", en: "ERP & Logistics" },
     title: "ERP & Warehouse Management System",
     tech: ["Laravel", "PostgreSQL", "Linux"],
     description: {

@@ -56,7 +56,7 @@ function TechChip({ tool }: { tool: string }) {
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const { t } = useLocale();
   const Icon = projectIcons[project.icon];
   return (
@@ -65,8 +65,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft">
           <Icon className="size-[22px] text-primary transition-transform duration-300 group-hover:scale-110" strokeWidth={1.9} />
         </span>
-        <span className="text-[18px] font-extrabold leading-none text-primary">
-          {String(index + 1).padStart(2, "0")}
+        <span className="self-center text-[11px] font-bold uppercase leading-tight tracking-[0.12em] text-primary">
+          {t(project.category)}
         </span>
         <a
           href={project.href ?? "#"}
@@ -188,9 +188,9 @@ export function PortfolioSection() {
           ref={trackRef}
           className="-mx-2 flex snap-x snap-mandatory scroll-px-2 gap-4 overflow-x-auto scroll-smooth px-2 pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((project, i) => (
+          {projects.map((project) => (
             <li key={project.title} className="w-[82%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
-              <ProjectCard project={project} index={i} />
+              <ProjectCard project={project} />
             </li>
           ))}
         </ol>
