@@ -98,11 +98,11 @@ function LayerRow({ layer, active }: { layer: Layer; active: boolean }) {
           })}
         </div>
       ) : (
-        <div className="flex flex-1 flex-wrap justify-center gap-1.5">
+        <div className="grid flex-1 grid-cols-[repeat(2,auto)] justify-center gap-1">
           {layer.chips.map((chip) => (
             <span
               key={chip}
-              className="rounded-md border border-line bg-white px-2 py-1 text-[9.5px] font-semibold text-ink-soft shadow-[0_1px_0_rgb(13_19_51/0.03)]"
+              className="whitespace-nowrap rounded-md border border-line bg-white px-1.5 py-1 text-center text-[9.5px] font-semibold text-ink-soft shadow-[0_1px_0_rgb(13_19_51/0.03)]"
             >
               {chip}
             </span>

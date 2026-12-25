@@ -21,7 +21,7 @@ export const architectureHighlights: Localized[] = [
 
 export const channels = [
   { icon: "laptop", label: "Web App" },
-  { icon: "smartphone", label: "Mobile Web" },
+  { icon: "smartphone", label: "Mobile App" },
   { icon: "chart", label: "Dashboard" },
   { icon: "admin", label: "Admin Portal" },
 ] as const;
@@ -31,21 +31,21 @@ export const layers: Layer[] = [
     id: "application",
     tone: "blue",
     title: "Application Layer",
-    chips: ["Web App", "Admin Portal", "Dashboard", "Mobile Web"],
-    summary: "Web App, Admin Portal, Dashboard, Mobile Web",
+    chips: ["Web App", "Admin Portal", "Dashboard", "Mobile App"],
+    summary: "Web App, Admin Portal, Dashboard, Mobile App",
   },
   {
     id: "service",
     tone: "purple",
     title: "Service & Integration Layer",
-    chips: ["REST API", "Message Queue", "External Integration"],
-    summary: "REST API, Message Queue, External Integration",
+    chips: ["REST API", "Message Queue", "External Integration", "ETL / Data Pipeline"],
+    summary: "REST API, Message Queue, External Integration, ETL / Data Pipeline",
   },
   {
     id: "domain",
     tone: "orange",
     title: "Domain & Business Layer",
-    chips: ["Business Services", "Business Rules", "Domain Model", "Workflow & Validation"],
+    chips: ["Business Services", "Business Rules", "Workflow & Validation", "Domain Model"],
     summary: "Business Services, Business Rules, Domain Model, Workflow & Validation",
   },
   {
