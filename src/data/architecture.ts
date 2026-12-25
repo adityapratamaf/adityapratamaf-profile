@@ -45,15 +45,15 @@ export const layers: Layer[] = [
     id: "domain",
     tone: "orange",
     title: "Domain & Business Layer",
-    chips: ["Business Services", "CQRS", "Domain Model", "Laravel / .NET"],
-    summary: "Business Services (Laravel / .NET), CQRS, Domain Model",
+    chips: ["Business Services", "Business Rules", "Domain Model", "Workflow & Validation"],
+    summary: "Business Services, Business Rules, Domain Model, Workflow & Validation",
   },
   {
     id: "data",
     tone: "solid",
     title: "Data & Analytics Layer",
-    chips: ["PostgreSQL", "SQL Server", "Data Warehouse", "BI & Analytics"],
-    summary: "PostgreSQL, SQL Server, Data Warehouse, Data Mart, BI & Analytics",
+    chips: ["Database", "Data Warehouse", "Data Mart", "BI & Analytics"],
+    summary: "Database, Data Warehouse, Data Mart, Reporting, BI & Analytics",
   },
 ];
 

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Smartphone,
   Store,
+  Table2,
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
@@ -26,8 +27,6 @@ import {
   AwsIcon,
   AzureIcon,
   DockerIcon,
-  PostgresIcon,
-  SqlServerIcon,
   VercelIcon,
 } from "@/components/icons/brand-icons";
 import type { LayerId } from "@/data/architecture";
@@ -65,8 +64,8 @@ export const layerIcons: Record<LayerId, { diagram: LucideIcon; card: LucideIcon
 
 /** Ikon tile di dalam Data & Analytics Layer. */
 export const dataTileIcons: Record<string, AnyIcon> = {
-  PostgreSQL: PostgresIcon,
-  "SQL Server": SqlServerIcon,
+  Database,
   "Data Warehouse": Warehouse,
+  "Data Mart": Table2,
   "BI & Analytics": ChartNoAxesColumn,
 };
