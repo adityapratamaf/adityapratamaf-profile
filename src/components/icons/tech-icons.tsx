@@ -192,6 +192,7 @@ const registry: Record<string, TechIcon> = {
   // Cloud & DevOps
   Docker: { kind: "brand", icon: siDocker },
   "Linux Server": { kind: "brand", icon: siLinux },
+  Linux: { kind: "brand", icon: siLinux },
   AWS: { kind: "custom", ...custom.aws },
   "Azure DevOps": { kind: "custom", ...custom.azuredevops },
   Git: { kind: "brand", icon: siGit },
