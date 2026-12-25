@@ -23,7 +23,7 @@ export const channels = [
   { icon: "laptop", label: "Web App" },
   { icon: "smartphone", label: "Mobile Web" },
   { icon: "chart", label: "Dashboard" },
-  { icon: "store", label: "POS" },
+  { icon: "admin", label: "Admin Portal" },
 ] as const;
 
 export const layers: Layer[] = [
@@ -31,8 +31,8 @@ export const layers: Layer[] = [
     id: "application",
     tone: "blue",
     title: "Application Layer",
-    chips: ["Web App", "POS", "Dashboard", "Mobile Web"],
-    summary: "Web App, POS, Dashboard, Mobile Web",
+    chips: ["Web App", "Admin Portal", "Dashboard", "Mobile Web"],
+    summary: "Web App, Admin Portal, Dashboard, Mobile Web",
   },
   {
     id: "service",

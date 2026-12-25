@@ -17,8 +17,8 @@ import {
   Server,
   ShieldCheck,
   Smartphone,
-  Store,
   Table2,
+  UserCog,
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
@@ -37,7 +37,7 @@ export const diagramIcons: Record<string, AnyIcon> = {
   laptop: Laptop,
   smartphone: Smartphone,
   chart: ChartColumn,
-  store: Store,
+  admin: UserCog,
   box: Box,
   database: Database,
   link: Link,
