@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRight,
   Building2,
   ChartNoAxesColumn,
   ChevronDown,
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/primitives";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
-import { career, careerSnapshot, coreFocus, type CareerItem, type SnapshotIcon } from "@/data/career";
+import { career, careerSnapshot, coreFocus, type CareerItem, type CareerRole, type SnapshotIcon } from "@/data/career";
 import { ui } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/locale-provider";
 import { cn } from "@/lib/cn";
@@ -32,9 +33,58 @@ const INITIAL_VISIBLE = 3;
 const rowClass =
   "relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 md:grid-cols-[20px_104px_minmax(0,1fr)] md:gap-x-4";
 
+function CompanyLogo({ logo }: { logo: string }) {
+  return (
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white shadow-[0_4px_12px_rgb(13_19_51/0.1)]">
+      {logo === "sigma" ? (
+        <Sigma className="size-6 text-primary" strokeWidth={3} />
+      ) : (
+        <span className="text-[14px] font-extrabold tracking-tight text-primary">{logo}</span>
+      )}
+    </span>
+  );
+}
+
+/** Baris jabatan: "Role — Klien". */
+function RoleTitle({ role, className }: { role: CareerRole; className?: string }) {
+  return (
+    <p className={cn("text-[12.5px] font-bold text-ink", className)}>
+      {role.role}
+      {role.client && (
+        <>
+          {" "}
+          — <span className="text-primary">{role.client}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+function KeyWork({ role }: { role: CareerRole }) {
+  const { t } = useLocale();
+  return (
+    <div className="border-t border-line pt-4 md:w-[230px] lg:w-[255px] md:border-l md:border-t-0 md:pl-6 md:pt-0">
+      <span className="inline-block rounded-md bg-soft px-3 py-1 text-[11.5px] font-bold text-primary">
+        {t(ui.career.keyWork)}
+      </span>
+      <ul className="mt-2.5 space-y-1.5">
+        {role.keyWork.map((work) => (
+          <li key={work.en} className="flex items-start gap-2.5 text-[12px] text-ink-soft">
+            <span aria-hidden className="mt-[6px] size-1.5 shrink-0 rounded-full bg-primary" />
+            {t(work)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const roleGrid = "grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6";
+
 /** Isi satu baris timeline: titik, periode, dan kartu. */
 function CareerRow({ item }: { item: CareerItem }) {
   const { t } = useLocale();
+  const multiRole = item.roles.length > 1;
   return (
     <>
       {/* Titik timeline */}
@@ -49,10 +99,10 @@ function CareerRow({ item }: { item: CareerItem }) {
       />
 
       {/* Periode */}
-      <div className="col-start-2 mb-3 flex items-center gap-2 md:mb-0 md:mt-4 md:flex-col md:items-center md:gap-2">
+      <div className="col-start-2 mb-3 flex items-center gap-2 md:mb-0 md:mt-4 md:flex-col md:items-start md:gap-2">
         <span
           className={cn(
-            "rounded-xl px-3 py-2 text-center text-[12px] font-extrabold leading-snug md:w-full",
+            "rounded-xl px-3 py-2 text-left text-[12px] font-extrabold leading-snug md:w-full",
             item.current
               ? "bg-gradient-to-br from-primary to-primary-strong text-white shadow-[0_6px_16px_rgb(37_99_235/0.3)]"
               : "bg-soft text-ink",
@@ -70,48 +120,68 @@ function CareerRow({ item }: { item: CareerItem }) {
       {/* Kartu */}
       <article
         className={cn(
-          "card col-start-2 grid gap-5 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] md:col-start-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6",
+          "card col-start-2 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] md:col-start-3",
           item.current && "border-primary/25 bg-gradient-to-br from-[#eff6ff] to-[#f8fbff]",
         )}
       >
-        <div className="min-w-0">
-          <div className="flex items-start gap-3.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white shadow-[0_4px_12px_rgb(13_19_51/0.1)]">
-              {item.logo === "sigma" ? (
-                <Sigma className="size-6 text-primary" strokeWidth={3} />
-              ) : (
-                <span className="text-[14px] font-extrabold tracking-tight text-primary">{item.logo}</span>
-              )}
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-[16px] font-extrabold leading-tight text-ink">{item.company}</h3>
-              <p className="mt-1 text-[12.5px] font-bold text-ink">
-                {item.role}
-                {item.client && (
-                  <>
-                    {" "}
-                    — <span className="text-primary">{item.client}</span>
-                  </>
-                )}
-              </p>
+        {multiRole ? (
+          <>
+            {/* Header perusahaan, lalu daftar posisi dengan garis timeline kecil di bawah logo */}
+            <div className="flex items-center gap-3.5">
+              <CompanyLogo logo={item.logo} />
+              <div className="min-w-0">
+                <h3 className="text-[16px] font-extrabold leading-tight text-ink">{item.company}</h3>
+                {/* Alur perkembangan peran: posisi paling lama → posisi terbaru */}
+                <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] font-semibold text-muted">
+                  {item.roles[item.roles.length - 1].role}
+                  <ArrowRight aria-hidden className="size-3.5 text-primary" strokeWidth={2.4} />
+                  <span className="text-primary">{item.roles[0].role}</span>
+                </p>
+              </div>
             </div>
-          </div>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{t(item.description)}</p>
-        </div>
-
-        <div className="border-t border-line pt-4 md:w-[230px] lg:w-[255px] md:border-l md:border-t-0 md:pl-6 md:pt-0">
-          <span className="inline-block rounded-md bg-soft px-3 py-1 text-[11.5px] font-bold text-primary">
-            {t(ui.career.keyWork)}
-          </span>
-          <ul className="mt-2.5 space-y-1.5">
-            {item.keyWork.map((work) => (
-              <li key={work.en} className="flex items-start gap-2.5 text-[12px] text-ink-soft">
-                <span aria-hidden className="mt-[6px] size-1.5 shrink-0 rounded-full bg-primary" />
-                {t(work)}
-              </li>
-            ))}
-          </ul>
-        </div>
+            <ol className="relative mt-5 space-y-6">
+              {item.roles.map((role, i) => (
+                <li key={role.period.en} className={cn(roleGrid, "relative pl-[58px]")}>
+                  {/* Garis penghubung ke posisi berikutnya */}
+                  {i < item.roles.length - 1 && (
+                    <span aria-hidden className="absolute -bottom-6 left-[21px] top-[15px] w-0.5 bg-primary/15" />
+                  )}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute left-[16px] top-[3px] size-3 rounded-full border-2 border-primary",
+                      i === 0 && item.current ? "bg-primary ring-4 ring-primary/15" : "bg-white",
+                    )}
+                  />
+                  <div className="min-w-0">
+                    <RoleTitle role={role} />
+                    <span className="mt-1.5 inline-block rounded-md bg-white px-2 py-0.5 text-[10.5px] font-semibold text-muted ring-1 ring-line">
+                      {t(role.period)}
+                    </span>
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-ink-soft">{t(role.description)}</p>
+                  </div>
+                  <KeyWork role={role} />
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : (
+          item.roles.map((role) => (
+            <div key={role.period.en} className={roleGrid}>
+              <div className="min-w-0">
+                <div className="flex items-start gap-3.5">
+                  <CompanyLogo logo={item.logo} />
+                  <div className="min-w-0">
+                    <h3 className="text-[16px] font-extrabold leading-tight text-ink">{item.company}</h3>
+                    <RoleTitle role={role} className="mt-1" />
+                  </div>
+                </div>
+                <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{t(role.description)}</p>
+              </div>
+              <KeyWork role={role} />
+            </div>
+          ))
+        )}
       </article>
     </>
   );
