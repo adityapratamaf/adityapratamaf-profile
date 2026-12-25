@@ -1,4 +1,8 @@
+import type { StaticImageData } from "next/image";
 import type { Localized } from "@/i18n/types";
+import haritaLogo from "../../public/logo/harita_shipping.jpg";
+import indoBumiLogo from "../../public/logo/indo_bumi.jpg";
+import sigmaLogo from "../../public/logo/sigma_cipta.jpg";
 
 export type CareerRole = {
   role: string;
@@ -15,8 +19,8 @@ export type CareerRole = {
  */
 export type CareerItem = {
   company: string;
-  /** Logo kartu: "sigma" = ikon Σ, selain itu inisial perusahaan (mis. "MK"). */
-  logo: string;
+  /** Logo kartu: gambar (static import dari public/logo) atau inisial perusahaan (mis. "DF"). */
+  logo: StaticImageData | string;
   /** Periode keseluruhan di perusahaan (badge di garis timeline). */
   period: Localized;
   roles: CareerRole[];
@@ -28,7 +32,7 @@ export type CareerItem = {
 export const career: CareerItem[] = [
   {
     company: "PT Sigma Cipta Utama",
-    logo: "sigma",
+    logo: sigmaLogo,
     period: { id: "Des 2025 – Sekarang", en: "Dec 2025 – Present" },
     current: true,
     roles: [
@@ -63,13 +67,12 @@ export const career: CareerItem[] = [
     ],
   },
   {
-    company: "PT Mitra Kemakmuran Line",
-    logo: "MK",
+    company: "PT Mitra Kemakmuran Line (Harita Shipping Group)",
+    logo: haritaLogo,
     period: { id: "Mei 2025 – Des 2025", en: "May 2025 – Dec 2025" },
     roles: [
       {
         role: "IT Developer",
-        client: "Harita Shipping Group",
         period: { id: "Mei 2025 – Des 2025", en: "May 2025 – Dec 2025" },
         description: {
           id: "Mengembangkan, memelihara, dan menangani masalah aplikasi Laravel/PHP, termasuk fitur ERP, gudang, dan stock opname untuk mendukung kegiatan operasional dan logistik.",
@@ -85,7 +88,7 @@ export const career: CareerItem[] = [
   },
   {
     company: "PT Sigma Cipta Utama",
-    logo: "sigma",
+    logo: sigmaLogo,
     period: { id: "Feb 2024 – Jan 2025", en: "Feb 2024 – Jan 2025" },
     roles: [
       {
@@ -126,7 +129,7 @@ export const career: CareerItem[] = [
   },
   {
     company: "PT Indo Bumi Lavanaa",
-    logo: "IB",
+    logo: indoBumiLogo,
     period: { id: "Des 2021 – Nov 2022", en: "Dec 2021 – Nov 2022" },
     roles: [
       {

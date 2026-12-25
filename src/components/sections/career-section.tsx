@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   CircleCheck,
   CodeXml,
   Layers,
-  Sigma,
   Target,
   type LucideIcon,
 } from "lucide-react";
@@ -33,13 +33,13 @@ const INITIAL_VISIBLE = 3;
 const rowClass =
   "relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 md:grid-cols-[20px_104px_minmax(0,1fr)] md:gap-x-4";
 
-function CompanyLogo({ logo }: { logo: string }) {
+function CompanyLogo({ logo, company }: { logo: CareerItem["logo"]; company: string }) {
   return (
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white shadow-[0_4px_12px_rgb(13_19_51/0.1)]">
-      {logo === "sigma" ? (
-        <Sigma className="size-6 text-primary" strokeWidth={3} />
-      ) : (
+    <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-[0_4px_12px_rgb(13_19_51/0.1)]">
+      {typeof logo === "string" ? (
         <span className="text-[14px] font-extrabold tracking-tight text-primary">{logo}</span>
+      ) : (
+        <Image src={logo} alt={`Logo ${company}`} sizes="44px" className="size-full object-contain p-1" />
       )}
     </span>
   );
@@ -128,7 +128,7 @@ function CareerRow({ item }: { item: CareerItem }) {
           <>
             {/* Header perusahaan, lalu daftar posisi dengan garis timeline kecil di bawah logo */}
             <div className="flex items-center gap-3.5">
-              <CompanyLogo logo={item.logo} />
+              <CompanyLogo logo={item.logo} company={item.company} />
               <div className="min-w-0">
                 <h3 className="text-[16px] font-extrabold leading-tight text-ink">{item.company}</h3>
                 {/* Alur perkembangan peran: posisi paling lama → posisi terbaru */}
@@ -170,7 +170,7 @@ function CareerRow({ item }: { item: CareerItem }) {
             <div key={role.period.en} className={roleGrid}>
               <div className="min-w-0">
                 <div className="flex items-start gap-3.5">
-                  <CompanyLogo logo={item.logo} />
+                  <CompanyLogo logo={item.logo} company={item.company} />
                   <div className="min-w-0">
                     <h3 className="text-[16px] font-extrabold leading-tight text-ink">{item.company}</h3>
                     <RoleTitle role={role} className="mt-1" />
