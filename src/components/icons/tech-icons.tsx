@@ -7,28 +7,36 @@ import {
   Flame,
   KeyRound,
   Layers,
+  ListFilter,
+  MapPin,
   Network,
   Repeat,
   Split,
   Warehouse,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import {
   siBlazor,
   siBootstrap,
   siCodeigniter,
+  siCss,
   siCypress,
   siDjango,
   siDocker,
   siDotnet,
   siElasticsearch,
   siFastapi,
+  siFigma,
   siGit,
   siGithub,
   siGithubactions,
+  siGitlab,
   siGrafana,
+  siHtml5,
   siJavascript,
   siJenkins,
+  siJson,
   siJsonwebtokens,
   siKeycloak,
   siLaravel,
@@ -38,6 +46,7 @@ import {
   siNodedotjs,
   siPandas,
   siPhp,
+  siPlotly,
   siPostgresql,
   siPostman,
   siPrometheus,
@@ -46,6 +55,7 @@ import {
   siReact,
   siRedis,
   siSonarqubeserver,
+  siSwagger,
   siTailwindcss,
   siTypescript,
   siVercel,
@@ -56,8 +66,7 @@ import {
 
 /**
  * Logo tiap tech stack, dicocokkan dengan nama chip di src/data/competencies.ts.
- * Semua ikon digambar dengan `currentColor`, jadi bisa monokrom saat diam dan
- * berubah ke warna brand (`hex`) saat kartu di-hover.
+ * Semua ikon digambar dengan `currentColor` dan diwarnai sesuai warna brand (`hex`).
  *
  * Nama chip yang tidak ada di sini tetap tampil, hanya tanpa ikon.
  */
@@ -134,10 +143,11 @@ const custom = {
 const registry: Record<string, TechIcon> = {
   // Backend
   "C#": { kind: "custom", ...custom.csharp },
-  ".NET / ASP.NET Core": { kind: "brand", icon: siDotnet },
   ".NET": { kind: "brand", icon: siDotnet },
+  "ASP.NET Core": { kind: "brand", icon: siDotnet },
   Blazor: { kind: "brand", icon: siBlazor },
-  "EF Core / LINQ": { kind: "concept", icon: Database },
+  "EF Core": { kind: "concept", icon: Database },
+  LINQ: { kind: "concept", icon: ListFilter },
   PHP: { kind: "brand", icon: siPhp },
   Laravel: { kind: "brand", icon: siLaravel },
   CodeIgniter: { kind: "brand", icon: siCodeigniter },
@@ -154,13 +164,17 @@ const registry: Record<string, TechIcon> = {
   "Tailwind CSS": { kind: "brand", icon: siTailwindcss },
   Bootstrap: { kind: "brand", icon: siBootstrap },
   Vite: { kind: "brand", icon: siVite },
+  "HTML & CSS": { kind: "brand", icon: siHtml5 },
+  CSS: { kind: "brand", icon: siCss },
+  Figma: { kind: "brand", icon: siFigma },
 
   // Architecture & practices
   "Clean Architecture": { kind: "concept", icon: Layers },
-  "Domain-Driven Design": { kind: "concept", icon: Boxes },
+  DDD: { kind: "concept", icon: Boxes },
   "Modular Monolith": { kind: "concept", icon: Blocks },
   Microservices: { kind: "concept", icon: Network },
-  "CQRS / MediatR": { kind: "concept", icon: Split },
+  CQRS: { kind: "concept", icon: Split },
+  MediatR: { kind: "concept", icon: Workflow },
   "Agile / Scrum": { kind: "concept", icon: Repeat },
 
   // Data & spatial
@@ -169,8 +183,9 @@ const registry: Record<string, TechIcon> = {
   MySQL: { kind: "brand", icon: siMysql },
   Redis: { kind: "brand", icon: siRedis },
   Elasticsearch: { kind: "brand", icon: siElasticsearch },
-  "QGIS / Spatial Data": { kind: "brand", icon: siQgis },
-  "Pandas / Plotly": { kind: "brand", icon: siPandas },
+  QGIS: { kind: "brand", icon: siQgis },
+  Pandas: { kind: "brand", icon: siPandas },
+  Plotly: { kind: "brand", icon: siPlotly },
   "Data Warehouse": { kind: "concept", icon: Warehouse },
   "Power BI": { kind: "custom", ...custom.powerbi },
 
@@ -180,7 +195,8 @@ const registry: Record<string, TechIcon> = {
   AWS: { kind: "custom", ...custom.aws },
   "Azure DevOps": { kind: "custom", ...custom.azuredevops },
   Git: { kind: "brand", icon: siGit },
-  "GitHub / GitLab": { kind: "brand", icon: siGithub },
+  GitHub: { kind: "brand", icon: siGithub },
+  GitLab: { kind: "brand", icon: siGitlab },
   "GitHub Actions": { kind: "brand", icon: siGithubactions },
   Jenkins: { kind: "brand", icon: siJenkins },
   RabbitMQ: { kind: "brand", icon: siRabbitmq },
@@ -194,31 +210,32 @@ const registry: Record<string, TechIcon> = {
   Keycloak: { kind: "brand", icon: siKeycloak },
   JWT: { kind: "brand", icon: siJsonwebtokens },
   "OAuth 2.0": { kind: "concept", icon: KeyRound },
-  "REST API / JSON / GeoJSON": { kind: "concept", icon: Braces },
+  "REST API": { kind: "concept", icon: Braces },
+  JSON: { kind: "brand", icon: siJson },
+  GeoJSON: { kind: "concept", icon: MapPin },
   Postman: { kind: "brand", icon: siPostman },
   Cypress: { kind: "brand", icon: siCypress },
+  Swagger: { kind: "brand", icon: siSwagger },
 };
 
 /**
- * Ikon kecil di kiri nama tech stack.
- * Monokrom saat diam; berubah ke warna brand saat elemen induk ber-class `group` di-hover.
+ * Ikon kecil di kiri nama tech stack, selalu tampil dengan warna brand-nya.
  */
 export function TechIcon({ name }: { name: string }) {
   const entry = registry[name];
   if (!entry) return null;
 
-  const base =
-    "size-3.5 shrink-0 text-ink-soft/70 transition-colors duration-300 group-hover:text-[color:var(--brand)]";
+  const base = "size-4 shrink-0 text-[color:var(--brand)]";
 
   if (entry.kind === "concept") {
     const Icon = entry.icon;
-    // Ikon konsep tidak punya warna brand: berubah ke biru primary saat hover.
+    // Ikon konsep tidak punya warna brand: tampil gelap seperti teks.
     return (
       <Icon
         aria-hidden
         strokeWidth={2.2}
         className={base}
-        style={{ "--brand": "var(--primary)" } as React.CSSProperties}
+        style={{ "--brand": "var(--ink)" } as React.CSSProperties}
       />
     );
   }

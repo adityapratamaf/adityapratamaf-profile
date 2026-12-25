@@ -51,6 +51,8 @@ export const ui = {
       id: "Tools, framework, dan teknologi yang saya gunakan untuk membangun solusi digital end-to-end.",
       en: "Tools, frameworks, and technologies I use to build end-to-end digital solutions.",
     },
+    more: { id: "lainnya", en: "more" },
+    less: { id: "Sembunyikan", en: "Show less" },
   },
   principles: {
     eyebrow: { id: "Prinsip Kerja", en: "Working Principles" },
