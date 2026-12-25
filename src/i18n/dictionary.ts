@@ -40,7 +40,6 @@ export const ui = {
       id: "Berbagai proyek sistem digital yang telah dikembangkan dan digunakan dalam lingkungan produksi.",
       en: "Digital system projects that have been built and are running in production environments.",
     },
-    count: { id: "Proyek Unggulan", en: "Featured Projects" },
     open: { id: "Buka proyek", en: "Open project" },
   },
   competencies: {

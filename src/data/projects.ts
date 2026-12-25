@@ -3,7 +3,7 @@ import type { Localized } from "@/i18n/types";
 import erpCover from "../../public/project/cover/erp_warehouse.png";
 import inametaCover from "../../public/project/cover/inameta_oil-pumpjack.png";
 import ipmCover from "../../public/project/cover/integrated-planning_storage-tanks.png";
-import remoteSensingCover from "../../public/project/cover/remote-sensing_terrain-waves.png";
+import remoteSensingCover from "../../public/project/cover/remote-sensing.png";
 import spbuCover from "../../public/project/cover/spbu-dashboard_geospatial-pin.png";
 
 export type ProjectIcon = "satellite" | "layers" | "search" | "database" | "warehouse";

@@ -72,7 +72,7 @@ function ProjectCard({ project }: { project: Project }) {
           href={project.href ?? "#"}
           aria-label={`${t(ui.portfolio.open)}: ${project.title}`}
           onClick={project.href ? undefined : (e) => e.preventDefault()}
-          className="ml-auto grid size-8 shrink-0 place-items-center rounded-lg border border-line bg-white text-ink shadow-[0_2px_6px_rgb(13_19_51/0.06)] transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+          className="ml-auto grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg hover:shadow-primary/30"
         >
           <ArrowUpRight className="size-4" strokeWidth={2.4} />
         </a>
@@ -106,7 +106,6 @@ const navButton =
   "grid place-items-center transition-all duration-300 disabled:cursor-not-allowed";
 
 export function PortfolioSection() {
-  const { t } = useLocale();
   const trackRef = useRef<HTMLOListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -149,10 +148,6 @@ export function PortfolioSection() {
         description={ui.portfolio.description}
         aside={
           <div className="flex items-center gap-3 sm:pb-1">
-            <span className="inline-flex items-center gap-2 rounded-full bg-soft px-4 py-2 text-[13px] font-bold text-ink">
-              <Layers className="size-[18px] text-primary" strokeWidth={2} />
-              {projects.length} {t(ui.portfolio.count)}
-            </span>
             <button
               type="button"
               aria-label="Previous"
@@ -161,7 +156,7 @@ export function PortfolioSection() {
               className={cn(
                 navButton,
                 "size-10 rounded-xl",
-                canPrev ? "bg-primary text-white shadow-[0_8px_18px_-8px_rgb(37_99_235/0.6)] hover:bg-primary-strong" : "bg-soft text-ink",
+                canPrev ? "bg-ink text-white hover:bg-primary" : "bg-soft text-ink/40",
               )}
             >
               <ChevronLeft className="size-5" strokeWidth={2.4} />
@@ -174,7 +169,7 @@ export function PortfolioSection() {
               className={cn(
                 navButton,
                 "size-10 rounded-xl",
-                canNext ? "bg-primary text-white shadow-[0_8px_18px_-8px_rgb(37_99_235/0.6)] hover:bg-primary-strong" : "bg-soft text-ink",
+                canNext ? "bg-ink text-white hover:bg-primary" : "bg-soft text-ink/40",
               )}
             >
               <ChevronRight className="size-5" strokeWidth={2.4} />
@@ -194,27 +189,6 @@ export function PortfolioSection() {
             </li>
           ))}
         </ol>
-
-        {/* Panah bulat di sisi kiri & kanan */}
-        {[
-          { dir: -1 as const, enabled: canPrev, icon: ChevronLeft, pos: "-left-3 lg:-left-6", label: "Previous" },
-          { dir: 1 as const, enabled: canNext, icon: ChevronRight, pos: "-right-3 lg:-right-6", label: "Next" },
-        ].map(({ dir, enabled, icon: Arrow, pos, label }) => (
-          <button
-            key={label}
-            type="button"
-            aria-label={label}
-            onClick={() => scrollBy(dir)}
-            disabled={!enabled}
-            className={cn(
-              navButton,
-              pos,
-              "absolute top-[calc(50%-12px)] z-20 hidden size-11 -translate-y-1/2 rounded-full bg-white text-ink shadow-[0_6px_20px_-6px_rgb(13_19_51/0.25)] hover:text-primary disabled:text-ink/25 disabled:hover:text-ink/25 sm:grid",
-            )}
-          >
-            <Arrow className="size-5" strokeWidth={2.4} />
-          </button>
-        ))}
       </Reveal>
     </section>
   );

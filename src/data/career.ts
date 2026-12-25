@@ -3,6 +3,7 @@ import type { Localized } from "@/i18n/types";
 import haritaLogo from "../../public/logo/harita_shipping.jpg";
 import indoBumiLogo from "../../public/logo/indo_bumi.jpg";
 import sigmaLogo from "../../public/logo/sigma_cipta.jpg";
+import daarulFalahLogo from "../../public/logo/yakpi_df.jpg";
 
 export type CareerRole = {
   role: string;
@@ -109,7 +110,7 @@ export const career: CareerItem[] = [
   },
   {
     company: "Yayasan Pendidikan Daarul Falah",
-    logo: "DF",
+    logo: daarulFalahLogo,
     period: { id: "Des 2022 – Jan 2024", en: "Dec 2022 – Jan 2024" },
     roles: [
       {
