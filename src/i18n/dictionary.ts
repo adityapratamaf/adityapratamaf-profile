@@ -71,6 +71,8 @@ export const ui = {
     },
     current: { id: "Current", en: "Current" },
     keyWork: { id: "Key Work", en: "Key Work" },
+    viewMore: { id: "Lihat Lebih Banyak", en: "View More" },
+    viewLess: { id: "Tampilkan Lebih Sedikit", en: "View Less" },
     snapshot: { id: "Career Snapshot", en: "Career Snapshot" },
     coreFocus: { id: "Core Focus", en: "Core Focus" },
   },
