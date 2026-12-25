@@ -10,43 +10,43 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Flammable Gas Detection Platform",
+    title: "Remote Sensing Platform",
     tech: [".NET", "PostGIS", "SQL Server"],
     description: {
-      id: "Platform deteksi kebocoran gas berbasis integrasi data sensor, geospasial, dan analitik untuk mendukung keselamatan operasional di lingkungan refinery.",
-      en: "A gas leak detection platform integrating sensor data, geospatial data, and analytics to support operational safety in refinery environments.",
+      id: "Platform web untuk pengelolaan dan analisis data remote sensing, termasuk Flammable Gas Detection System untuk mendukung keselamatan operasional.",
+      en: "A web platform for remote sensing data management and analysis, including a Flammable Gas Detection System to support operational safety.",
     },
   },
   {
-    title: "World Monitoring Analytics",
-    tech: ["Next.js", "TanStack Query", "Analytics"],
-    description: {
-      id: "Platform pemantauan geopolitik, market, dan kesehatan global dengan integrasi berbagai sumber data (UCDP, Unrest, WHO) serta analitik dan AI insight.",
-      en: "A global geopolitical, market, and health monitoring platform integrating multiple data sources (UCDP, Unrest, WHO) with analytics and AI insights.",
-    },
-  },
-  {
-    title: "SHD IPM",
+    title: "Integrated Planning & Monitoring (IPM)",
     tech: [".NET", "CQRS", "SQL Server"],
     description: {
-      id: "Sistem manajemen inventori (Integrated Plant Management) dengan arsitektur Clean Architecture, CQRS (MediatR), dan integrasi ke DWH Pertamina.",
-      en: "An inventory management system (Integrated Plant Management) built with Clean Architecture, CQRS (MediatR), and integration with Pertamina’s DWH.",
+      id: "Aplikasi pemantauan distribusi BBM dari impor dan kilang hingga SPBU, dilengkapi simulasi rute distribusi.",
+      en: "An application for monitoring fuel distribution from imports and refineries to gas stations (SPBU), including distribution route simulation.",
     },
   },
   {
-    title: "Movement Photobooth",
-    tech: ["Next.js", "Laravel", "Vite"],
+    title: "SPBU Dashboard & Search Engine",
+    tech: ["Elasticsearch", ".NET", "Geospatial"],
     description: {
-      id: "Platform photobooth multi-tenant untuk berbagai event, dilengkapi fitur cetak, upload cloud, barcode, dan manajemen event.",
-      en: "A multi-tenant photobooth platform for events, with printing, cloud upload, barcodes, and event management.",
+      id: "Sistem pencarian SPBU berbasis Elasticsearch dengan fuzzy search, filter, autocomplete, dan pencarian geospasial.",
+      en: "An Elasticsearch-based gas station search system featuring fuzzy search, filtering, autocomplete, and geospatial search.",
     },
   },
   {
-    title: "MovementEvent",
-    tech: ["Laravel", "Blade", "Tailwind"],
+    title: "INAMETA & Integrated Data Management (MDT)",
+    tech: [".NET", "Elasticsearch", "RabbitMQ"],
     description: {
-      id: "Sistem manajemen tamu undangan (wedding guest management) untuk event pernikahan dengan registrasi, QR check-in, dan manajemen kehadiran.",
-      en: "A wedding guest management system with registration, QR check-in, and attendance management.",
+      id: "Aplikasi pengelolaan dan visualisasi data upstream (Indonesia Metadata Base) yang mencakup data seismik, sumur, dan file proyek digital.",
+      en: "Upstream data management and visualization applications (Indonesia Metadata Base) covering seismic, well, and digital project files.",
+    },
+  },
+  {
+    title: "ERP & Warehouse Management System",
+    tech: ["Laravel", "PostgreSQL", "Linux"],
+    description: {
+      id: "Sistem terintegrasi untuk operasional pelayaran, gudang, stock opname, dan manajemen inventori, termasuk penerimaan, penyimpanan, dan distribusi barang.",
+      en: "An integrated system supporting shipping, warehouse operations, stock opname, and inventory management, including goods receiving, storage, and distribution.",
     },
   },
 ];

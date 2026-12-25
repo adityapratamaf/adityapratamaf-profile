@@ -6,7 +6,7 @@ import { GithubIcon, InstagramIcon, LinkedinIcon, LogoMark } from "@/components/
 import { mailto, profile } from "@/data/profile";
 import { ui } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/locale-provider";
-import mediaineLogo from "../../../public/logo/logo.png";
+import mediaineLogo from "../../../public/logo/mediaine.png";
 
 const socials = [
   { label: "GitHub", href: profile.socials.github.url, Icon: GithubIcon },
